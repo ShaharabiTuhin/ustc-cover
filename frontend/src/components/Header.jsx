@@ -16,7 +16,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2.5">
         <Link to="/" className="flex items-center gap-3">
           <span className="rounded-md bg-white px-2.5 py-1.5">
-            <LogoLockup />
+            <LogoLockup crestClass="h-8 sm:h-10" />
           </span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 md:flex">
@@ -68,7 +68,7 @@ export default function Header() {
               </Link>
               <Link
                 to="/create"
-                className="rounded-md bg-ustc-green px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-ustc-deep"
+                className="rounded-md bg-ustc-green px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-ustc-deep max-sm:hidden"
               >
                 Create Cover
               </Link>

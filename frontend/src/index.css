@@ -77,15 +77,9 @@ body {
   line-height: 1.55;
 }
 
-/* scaled-down live preview on smaller screens */
+/* live preview frame — the sheet itself is scaled by the ScaledSheet
+   component in Create.jsx to fit any screen, so no scrolling is needed */
 .preview-scroll {
-  overflow-x: auto;
+  overflow: hidden;
   padding: 18px 6px 26px;
-}
-@media (max-width: 900px) {
-  .cover-zoom {
-    transform: scale(0.62);
-    transform-origin: top center;
-    margin-bottom: -112mm;
-  }
 }

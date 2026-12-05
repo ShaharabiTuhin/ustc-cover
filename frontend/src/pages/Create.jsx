@@ -8,6 +8,32 @@ import { apiGet, apiPost } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { downloadCoverJPG, downloadCoverPDF, downloadMergedPDF } from '../lib/export';
 
+// Scales the fixed-width A4 sheet (210mm ≈ 794px) down to fit its column at
+// ANY screen size — phone, tablet or desktop — and reserves exactly the
+// scaled height, so the preview never causes sideways scrolling.
+function ScaledSheet({ sheetRef, children }) {
+  const wrapRef = useRef(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return undefined;
+    const update = () => setScale(Math.min(1, el.clientWidth / 794));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={wrapRef}>
+      <div style={{ width: 794 * scale, height: 1123 * scale, margin: '0 auto', overflow: 'hidden' }}>
+        <div ref={sheetRef} style={{ width: 794, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const TYPES = [
   { key: 'assignment', label: 'Assignment Cover' },
   { key: 'lab-report', label: 'Lab Report Cover' },
@@ -226,7 +252,7 @@ export default function Create() {
 
       <div className="grid gap-8 lg:grid-cols-[400px_1fr]">
         {/* ---------- form ---------- */}
-        <section className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="h-fit min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
               <label className={labelCls}>Department</label>
@@ -367,7 +393,7 @@ export default function Create() {
                 </button>
               </div>
               {data.experiments.map((ex, i) => (
-                <div key={i} className="mb-2 grid grid-cols-[52px_1fr_118px_52px_24px] gap-1.5">
+                <div key={i} className="mb-2 grid grid-cols-[38px_minmax(0,1fr)_104px_38px_22px] gap-1">
                   <input className={inputCls} value={ex.no} onChange={(e) => setExperiment(i, 'no', e.target.value)} placeholder="No" />
                   <input className={inputCls} value={ex.name} onChange={(e) => setExperiment(i, 'name', e.target.value)} placeholder="Experiment name" />
                   <input type="date" className={inputCls} value={ex.date} onChange={(e) => setExperiment(i, 'date', e.target.value)} />
@@ -392,7 +418,7 @@ export default function Create() {
                 </button>
               </div>
               {data.members.map((m, i) => (
-                <div key={i} className="mb-2 grid grid-cols-[1fr_90px_60px_24px] gap-1.5">
+                <div key={i} className="mb-2 grid grid-cols-[minmax(0,1fr)_84px_56px_22px] gap-1">
                   <input className={inputCls} value={m.name} onChange={(e) => setMember(i, 'name', e.target.value)} placeholder="Member name" />
                   <input className={inputCls} value={m.id} onChange={(e) => setMember(i, 'id', e.target.value)} placeholder="ID" />
                   <input className={inputCls} value={m.roll} onChange={(e) => setMember(i, 'roll', e.target.value)} placeholder="Roll" />
@@ -442,12 +468,12 @@ export default function Create() {
         </section>
 
         {/* ---------- preview ---------- */}
-        <section>
+        <section className="min-w-0">
           <p className="mb-2 text-xs font-bold tracking-widest text-slate-500 uppercase">Live A4 preview</p>
           <div className="preview-scroll rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-100 to-slate-200">
-            <div className="cover-zoom" ref={sheetRef}>
+            <ScaledSheet sheetRef={sheetRef}>
               <CoverPreview data={data} deptName={deptName} deptShort={deptShort} />
-            </div>
+            </ScaledSheet>
           </div>
         </section>
       </div>
