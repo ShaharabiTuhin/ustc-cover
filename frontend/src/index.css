@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ustc-green: #00a651;
+  --color-ustc-deep: #00703c;
+  --color-ustc-dark: #00582f;
+  --color-ustc-navy: #14213d;
+  --color-ustc-navy-2: #1d2f52;
+  --color-ustc-cream: #f7f5ef;
+  --font-display: "Georgia", "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f6f4;
+  color: #1c2420;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- A4 cover sheet ---------- */
+.cover-sheet {
+  font-family: "Times New Roman", Times, serif;
+  color: #111;
+  background: #fff;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(10, 40, 25, 0.18);
+}
+
+.cover-frame-outer {
+  position: absolute;
+  inset: 7mm;
+  border: 3px solid #00703c;
+  pointer-events: none;
+}
+.cover-frame-inner {
+  position: absolute;
+  inset: 9.5mm;
+  border: 1px solid #00703c;
+  pointer-events: none;
+}
+.cover-frame-single {
+  position: absolute;
+  inset: 8mm;
+  border: 2px solid #14213d;
+  pointer-events: none;
+}
+
+.cover-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 118mm;
+  transform: translate(-50%, -50%);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.cover-body {
+  position: relative;
+  padding: 17mm 16mm 14mm 16mm;
+  line-height: 1.55;
+}
+
+/* scaled-down live preview on smaller screens */
+.preview-scroll {
+  overflow-x: auto;
+  padding: 18px 6px 26px;
+}
+@media (max-width: 900px) {
+  .cover-zoom {
+    transform: scale(0.62);
+    transform-origin: top center;
+    margin-bottom: -112mm;
+  }
+}

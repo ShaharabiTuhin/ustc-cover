@@ -1,0 +1,2372 @@
+{
+ "CSE": [
+  {
+   "code": "ENG 119",
+   "title": "English"
+  },
+  {
+   "code": "ENG 120",
+   "title": "Developing English Skills Lab"
+  },
+  {
+   "code": "ENG 210",
+   "title": "Developing English Skills Lab"
+  },
+  {
+   "code": "HSS 111",
+   "title": "Sociology"
+  },
+  {
+   "code": "HSS 117",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "HSS 211",
+   "title": "Engineering Ethics"
+  },
+  {
+   "code": "ACT 221",
+   "title": "Industrial Management and Accounting"
+  },
+  {
+   "code": "ECO 311",
+   "title": "Economics"
+  },
+  {
+   "code": "BUS 321",
+   "title": "Project Management"
+  },
+  {
+   "code": "MATH 115",
+   "title": "Differential Calculus and Integral Calculus"
+  },
+  {
+   "code": "MATH 125",
+   "title": "Ordinary and Partial Differential Equations"
+  },
+  {
+   "code": "MATH 217",
+   "title": "Coordinate Geometry and Vector Analysis"
+  },
+  {
+   "code": "MATH 229",
+   "title": "Linear Algebra and Complex Variables"
+  },
+  {
+   "code": "MATH 319",
+   "title": "Statistics and Probability"
+  },
+  {
+   "code": "PHY 111",
+   "title": "Physics"
+  },
+  {
+   "code": "PHY 112",
+   "title": "Physics Lab"
+  },
+  {
+   "code": "CHEM 127",
+   "title": "Chemistry"
+  },
+  {
+   "code": "CHEM 128",
+   "title": "Chemistry Lab"
+  },
+  {
+   "code": "EEE 123",
+   "title": "Introduction to Electrical Engineering"
+  },
+  {
+   "code": "EEE 124",
+   "title": "Introduction to Electrical Engineering Lab"
+  },
+  {
+   "code": "EEE 213",
+   "title": "Electronic Devices and Circuits"
+  },
+  {
+   "code": "EEE 214",
+   "title": "Electronic Devices and Circuits Lab"
+  },
+  {
+   "code": "ME 215",
+   "title": "Basic Mechanical Engineering"
+  },
+  {
+   "code": "CSE 111",
+   "title": "Computer Fundamentals"
+  },
+  {
+   "code": "CSE 113",
+   "title": "Structured Programming Language"
+  },
+  {
+   "code": "CSE 114",
+   "title": "Structured Programming Language Lab"
+  },
+  {
+   "code": "CSE 121",
+   "title": "Discrete Mathematics"
+  },
+  {
+   "code": "CSE 123",
+   "title": "Object Oriented Programming"
+  },
+  {
+   "code": "CSE 124",
+   "title": "Object Oriented Programming Lab"
+  },
+  {
+   "code": "CSE 211",
+   "title": "Data Structure"
+  },
+  {
+   "code": "CSE 212",
+   "title": "Data Structure Lab"
+  },
+  {
+   "code": "CSE 221",
+   "title": "Algorithms"
+  },
+  {
+   "code": "CSE 222",
+   "title": "Algorithms Lab"
+  },
+  {
+   "code": "CSE 223",
+   "title": "Database Management Systems"
+  },
+  {
+   "code": "CSE 224",
+   "title": "Database Management Systems Lab"
+  },
+  {
+   "code": "CSE 225",
+   "title": "Digital Logic Design"
+  },
+  {
+   "code": "CSE 226",
+   "title": "Digital Logic Design Lab"
+  },
+  {
+   "code": "CSE 227",
+   "title": "Theory of Computing"
+  },
+  {
+   "code": "CSE 311",
+   "title": "Numerical Analysis"
+  },
+  {
+   "code": "CSE 312",
+   "title": "Numerical Analysis Lab"
+  },
+  {
+   "code": "CSE 313",
+   "title": "Data Communication"
+  },
+  {
+   "code": "CSE 319",
+   "title": "Computer Architecture"
+  },
+  {
+   "code": "CSE 325",
+   "title": "Computer Networks"
+  },
+  {
+   "code": "CSE 326",
+   "title": "Computer Networks Lab"
+  },
+  {
+   "code": "CSE 327",
+   "title": "Operating Systems"
+  },
+  {
+   "code": "CSE 328",
+   "title": "Operating Systems Lab"
+  },
+  {
+   "code": "CSE 410",
+   "title": "System Analysis and Design Lab"
+  },
+  {
+   "code": "CSE 321",
+   "title": "Compiler Design"
+  },
+  {
+   "code": "CSE 322",
+   "title": "Compiler Design Lab"
+  },
+  {
+   "code": "CSE 323",
+   "title": "Artificial Intelligence and Expert Systems"
+  },
+  {
+   "code": "CSE 324",
+   "title": "Artificial Intelligence and Expert Systems Lab"
+  },
+  {
+   "code": "EEE 327",
+   "title": "Electrical Drives and Instrumentation"
+  },
+  {
+   "code": "EEE 328",
+   "title": "Electrical Drives and Instrumentation Lab"
+  },
+  {
+   "code": "EEE 411",
+   "title": "VLSI Design"
+  },
+  {
+   "code": "EEE 413",
+   "title": "Signals and Linear Systems"
+  },
+  {
+   "code": "CSE 413",
+   "title": "Software Engineering"
+  },
+  {
+   "code": "CSE 414",
+   "title": "Software Engineering Lab"
+  },
+  {
+   "code": "CSE 415",
+   "title": "Digital Systems"
+  },
+  {
+   "code": "CSE 416",
+   "title": "Digital Systems Lab"
+  },
+  {
+   "code": "CSE 421",
+   "title": "Communication Engineering"
+  },
+  {
+   "code": "CSE 400",
+   "title": "Project and Thesis"
+  },
+  {
+   "code": "CSE 315",
+   "title": "Microprocessor and Interfacing"
+  },
+  {
+   "code": "CSE 316",
+   "title": "Microprocessor and Interfacing Lab"
+  },
+  {
+   "code": "CSE 365",
+   "title": "Pattern Recognition"
+  },
+  {
+   "code": "CSE 366",
+   "title": "Pattern Recognition Lab"
+  },
+  {
+   "code": "CSE 381",
+   "title": "Simulation and Modeling"
+  },
+  {
+   "code": "CSE 382",
+   "title": "Simulation and Modeling Lab"
+  },
+  {
+   "code": "CSE 383",
+   "title": "Basic Multimedia Theory"
+  },
+  {
+   "code": "CSE 384",
+   "title": "Basic Multimedia Theory Lab"
+  },
+  {
+   "code": "CSE 417",
+   "title": "Computer Graphics and Image Processing"
+  },
+  {
+   "code": "CSE 418",
+   "title": "Computer Graphics and Image Processing Lab"
+  },
+  {
+   "code": "CSE 467",
+   "title": "Advanced Database Management Systems"
+  },
+  {
+   "code": "CSE 468",
+   "title": "Advanced Database Management Systems Lab"
+  },
+  {
+   "code": "EEE 415",
+   "title": "Digital Electronics and Pulse Techniques"
+  },
+  {
+   "code": "EEE 416",
+   "title": "Digital Electronics and Pulse Techniques Lab"
+  },
+  {
+   "code": "CSE 423",
+   "title": "Internet and Web Technologies"
+  },
+  {
+   "code": "CSE 425",
+   "title": "Machine Learning"
+  },
+  {
+   "code": "CSE 427",
+   "title": "Neural Networks and Fuzzy Systems"
+  },
+  {
+   "code": "CSE 429",
+   "title": "Fault Tolerance Systems"
+  },
+  {
+   "code": "CSE 449",
+   "title": "Real Time Systems"
+  },
+  {
+   "code": "CSE 443",
+   "title": "Optical Fiber Communication"
+  }
+ ],
+ "EEE": [
+  {
+   "code": "ENG 119",
+   "title": "English"
+  },
+  {
+   "code": "ENG 120",
+   "title": "Developing English Skills Lab"
+  },
+  {
+   "code": "HSS 111",
+   "title": "Sociology"
+  },
+  {
+   "code": "HSS 121",
+   "title": "Engineering Ethics"
+  },
+  {
+   "code": "HSS 117",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "ECO 211",
+   "title": "Economics"
+  },
+  {
+   "code": "ACT 221",
+   "title": "Industrial Management and Accounting"
+  },
+  {
+   "code": "BUS 321",
+   "title": "Project Management"
+  },
+  {
+   "code": "MATH 115",
+   "title": "Differential and Integral Calculus"
+  },
+  {
+   "code": "MATH 125",
+   "title": "Ordinary and Partial Differential Equations"
+  },
+  {
+   "code": "MATH 217",
+   "title": "Co-ordinate Geometry and Vector Analysis"
+  },
+  {
+   "code": "MATH 227",
+   "title": "Linear Algebra and Complex Variables"
+  },
+  {
+   "code": "MATH 229",
+   "title": "Statistics and Probability"
+  },
+  {
+   "code": "PHY 111",
+   "title": "Physics"
+  },
+  {
+   "code": "PHY 112",
+   "title": "Physics Lab"
+  },
+  {
+   "code": "CHEM 127",
+   "title": "Chemistry"
+  },
+  {
+   "code": "CHEM 128",
+   "title": "Chemistry Lab"
+  },
+  {
+   "code": "CE 110",
+   "title": "Engineering Drawing"
+  },
+  {
+   "code": "ME 125",
+   "title": "Basic Mechanical Engineering"
+  },
+  {
+   "code": "CSE 115",
+   "title": "Computer Programming"
+  },
+  {
+   "code": "CSE 116",
+   "title": "Computer Programming Lab"
+  },
+  {
+   "code": "CSE 413",
+   "title": "Computer Networks"
+  },
+  {
+   "code": "CSE 414",
+   "title": "Computer Networks Lab"
+  },
+  {
+   "code": "ETE 327",
+   "title": "Communication Engineering-II"
+  },
+  {
+   "code": "ETE 328",
+   "title": "Communication Engineering-II Lab"
+  },
+  {
+   "code": "EEE 121",
+   "title": "Electrical Circuits-I"
+  },
+  {
+   "code": "EEE 122",
+   "title": "Electrical Circuits-I Lab"
+  },
+  {
+   "code": "EEE 211",
+   "title": "Electrical Circuits-II"
+  },
+  {
+   "code": "EEE 212",
+   "title": "Electrical Circuits-II Lab"
+  },
+  {
+   "code": "EEE 213",
+   "title": "Electronics-I"
+  },
+  {
+   "code": "EEE 221",
+   "title": "Electronics-II"
+  },
+  {
+   "code": "EEE 222",
+   "title": "Electronics-II Lab"
+  },
+  {
+   "code": "EEE 215",
+   "title": "Electrical Machines-I"
+  },
+  {
+   "code": "EEE 216",
+   "title": "Electrical Machines-I Lab"
+  },
+  {
+   "code": "EEE 223",
+   "title": "Signals and Linear Systems"
+  },
+  {
+   "code": "EEE 225",
+   "title": "Digital Electronics"
+  },
+  {
+   "code": "EEE 226",
+   "title": "Digital Electronics Lab"
+  },
+  {
+   "code": "EEE 313",
+   "title": "Electromagnetic Fields and Waves"
+  },
+  {
+   "code": "EEE 314",
+   "title": "Electrical and Electronic Simulation Lab"
+  },
+  {
+   "code": "EEE 321",
+   "title": "Microprocessor and Microcontroller"
+  },
+  {
+   "code": "EEE 322",
+   "title": "Microprocessor and Microcontroller Lab"
+  },
+  {
+   "code": "EEE 311",
+   "title": "Communication Engineering-I"
+  },
+  {
+   "code": "EEE 312",
+   "title": "Communication Engineering-I Lab"
+  },
+  {
+   "code": "EEE 310",
+   "title": "Electrical Services Design Lab"
+  },
+  {
+   "code": "EEE 411",
+   "title": "Transmission and Distribution of Power"
+  },
+  {
+   "code": "EEE 323",
+   "title": "Solid State Devices"
+  },
+  {
+   "code": "EEE 329",
+   "title": "Optoelectronics"
+  },
+  {
+   "code": "EEE 227",
+   "title": "Electrical Machines-II"
+  },
+  {
+   "code": "EEE 228",
+   "title": "Electrical Machines-II Lab"
+  },
+  {
+   "code": "EEE 317",
+   "title": "Power System Analysis"
+  },
+  {
+   "code": "EEE 311",
+   "title": "Numerical Analysis"
+  },
+  {
+   "code": "EEE 312",
+   "title": "Numerical Analysis Lab"
+  },
+  {
+   "code": "EEE 325",
+   "title": "Power Electronics and Drives"
+  },
+  {
+   "code": "EEE 326",
+   "title": "Power Electronics and Drives Lab"
+  },
+  {
+   "code": "EEE 327",
+   "title": "Digital Signal Processing -I"
+  },
+  {
+   "code": "EEE 328",
+   "title": "Digital Signal Processing -I Lab"
+  },
+  {
+   "code": "EEE 413",
+   "title": "Electrical Properties of Materials"
+  },
+  {
+   "code": "EEE 415",
+   "title": "Control Systems"
+  },
+  {
+   "code": "EEE 416",
+   "title": "Control Systems Lab"
+  },
+  {
+   "code": "EEE 400",
+   "title": "Project/Thesis"
+  },
+  {
+   "code": "EEE 421",
+   "title": "VLSI Design - I"
+  },
+  {
+   "code": "EEE 323",
+   "title": "VLSI Design - I Lab"
+  },
+  {
+   "code": "EEE 421",
+   "title": "Microwave Engineering"
+  },
+  {
+   "code": "EEE 422",
+   "title": "Microwave Engineering Lab"
+  },
+  {
+   "code": "EEE 417",
+   "title": "Power System Protection"
+  }
+ ],
+ "ETE": [
+  {
+   "code": "ENG 119",
+   "title": "English"
+  },
+  {
+   "code": "ENG 210",
+   "title": "Developing English Skills Lab"
+  },
+  {
+   "code": "HSS 117",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "HSS 121",
+   "title": "Engineering Ethics"
+  },
+  {
+   "code": "ACT 221",
+   "title": "Industrial Management and Accounting"
+  },
+  {
+   "code": "ECO 211",
+   "title": "Economics"
+  },
+  {
+   "code": "BUS 321",
+   "title": "Project Management"
+  },
+  {
+   "code": "MATH 115",
+   "title": "Differential Calculus and Integral Calculus"
+  },
+  {
+   "code": "MATH 125",
+   "title": "Ordinary and Partial Differential Equations"
+  },
+  {
+   "code": "MATH 217",
+   "title": "Co-ordinate Geometry and Vector Analysis"
+  },
+  {
+   "code": "MATH 229",
+   "title": "Linear Algebra and Complex Variables"
+  },
+  {
+   "code": "MATH 319",
+   "title": "Statistics and Probability"
+  },
+  {
+   "code": "PHY 111",
+   "title": "Physics"
+  },
+  {
+   "code": "PHY 112",
+   "title": "Physics Lab"
+  },
+  {
+   "code": "CHEM 127",
+   "title": "Chemistry"
+  },
+  {
+   "code": "CHEM 128",
+   "title": "Chemistry Lab"
+  },
+  {
+   "code": "EIT 111",
+   "title": "Computer Fundamentals"
+  },
+  {
+   "code": "EIT 115",
+   "title": "Structured Programming Language"
+  },
+  {
+   "code": "EIT 116",
+   "title": "Structured Programming Language Lab"
+  },
+  {
+   "code": "EIT 123",
+   "title": "Object Oriented Programming Language"
+  },
+  {
+   "code": "EIT 124",
+   "title": "Object Oriented Programming Language Lab"
+  },
+  {
+   "code": "EIT 121",
+   "title": "Electrical Circuits-1"
+  },
+  {
+   "code": "EIT 122",
+   "title": "Electrical Circuits-1 Lab"
+  },
+  {
+   "code": "EIT 211",
+   "title": "Electronics-I"
+  },
+  {
+   "code": "EIT 212",
+   "title": "Electronics-I Lab"
+  },
+  {
+   "code": "EIT 213",
+   "title": "Electrical Circuits-II"
+  },
+  {
+   "code": "EIT 214",
+   "title": "Electrical Circuits-II Lab"
+  },
+  {
+   "code": "EIT 215",
+   "title": "Database Management System"
+  },
+  {
+   "code": "EIT 216",
+   "title": "Database Management System Lab"
+  },
+  {
+   "code": "EIT 221",
+   "title": "Electronics-II"
+  },
+  {
+   "code": "EIT 222",
+   "title": "Electronics-II Lab"
+  },
+  {
+   "code": "EIT 223",
+   "title": "Signals and Linear Systems"
+  },
+  {
+   "code": "EIT 227",
+   "title": "Algorithms"
+  },
+  {
+   "code": "EIT 228",
+   "title": "Algorithms Lab"
+  },
+  {
+   "code": "EIT 225",
+   "title": "Digital Electronics Design"
+  },
+  {
+   "code": "EIT 226",
+   "title": "Digital Electronics Design Lab"
+  },
+  {
+   "code": "EIT 315",
+   "title": "Electromagnetic Fields and Waves"
+  },
+  {
+   "code": "EIT 316",
+   "title": "Electronic Project Development Lab"
+  },
+  {
+   "code": "EIT 313",
+   "title": "Communication Engineering I"
+  },
+  {
+   "code": "EIT 311",
+   "title": "Numerical Analysis"
+  },
+  {
+   "code": "EIT 312",
+   "title": "Numerical Analysis Lab"
+  },
+  {
+   "code": "EIT 321",
+   "title": "Microprocessor and Microcontroller"
+  },
+  {
+   "code": "EIT 322",
+   "title": "Microprocessor and Microcontroller Lab"
+  },
+  {
+   "code": "EIT 323",
+   "title": "Artificial Intelligence and Expert Systems"
+  },
+  {
+   "code": "EIT 324",
+   "title": "Artificial Intelligence and Expert Systems Lab"
+  },
+  {
+   "code": "ETE 327",
+   "title": "Communication Engineering-II"
+  },
+  {
+   "code": "ETE 328",
+   "title": "Communication Engineering-II Lab"
+  },
+  {
+   "code": "EIT 325",
+   "title": "Computer Networks"
+  },
+  {
+   "code": "EIT 326",
+   "title": "Computer Networks Lab"
+  },
+  {
+   "code": "EIT 421",
+   "title": "VLSI Design - I"
+  },
+  {
+   "code": "EIT 422",
+   "title": "VLSI Design - I Lab"
+  },
+  {
+   "code": "EIT 415",
+   "title": "Control Systems"
+  },
+  {
+   "code": "EIT 416",
+   "title": "Control Systems Lab"
+  },
+  {
+   "code": "EIT 413",
+   "title": "Digital Signal Processing -I"
+  },
+  {
+   "code": "EIT 414",
+   "title": "Digital Signal Processing -I Lab"
+  },
+  {
+   "code": "EIT 417",
+   "title": "Software Engineering"
+  },
+  {
+   "code": "EIT 418",
+   "title": "Software Engineering Lab"
+  },
+  {
+   "code": "EIT 467",
+   "title": "Advanced Database Management Systems"
+  },
+  {
+   "code": "EIT 423",
+   "title": "Analog Integrated Circuits"
+  },
+  {
+   "code": "EIT 447",
+   "title": "Wireless & Mobile Communication"
+  },
+  {
+   "code": "EIT 423",
+   "title": "Internet and Web Technologies"
+  },
+  {
+   "code": "EIT 425",
+   "title": "Machine Learning"
+  },
+  {
+   "code": "EIT 419",
+   "title": "Measurement and Instrumentation"
+  },
+  {
+   "code": "EIT 400",
+   "title": "Project and Thesis"
+  }
+ ],
+ "Pharmacy": [
+  {
+   "code": "PHR 111",
+   "title": "Introduction to Pharmacy"
+  },
+  {
+   "code": "PHR 112",
+   "title": "Organic Pharmacy-I"
+  },
+  {
+   "code": "PHR 112L",
+   "title": "Organic Pharmacy-I Lab"
+  },
+  {
+   "code": "PHR 113",
+   "title": "Basic Anatomy"
+  },
+  {
+   "code": "MAT 001",
+   "title": "Mathematics & Biostatistics"
+  },
+  {
+   "code": "COS 001",
+   "title": "Computer Application in Pharmacy"
+  },
+  {
+   "code": "ENG 001",
+   "title": "Introductory and Communicative English"
+  },
+  {
+   "code": "BDS 001",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "PHR 121",
+   "title": "Organic Pharmacy-II"
+  },
+  {
+   "code": "PHR 122",
+   "title": "Physiology-I"
+  },
+  {
+   "code": "PHR 122L",
+   "title": "Physiology-I Lab"
+  },
+  {
+   "code": "PHR 123",
+   "title": "Physical Pharmacy-I"
+  },
+  {
+   "code": "PHR 123L",
+   "title": "Physical Pharmacy-I Lab"
+  },
+  {
+   "code": "PHR 124",
+   "title": "Pharmacognosy-I"
+  },
+  {
+   "code": "PHR 124L",
+   "title": "Pharmacognosy-I Lab"
+  },
+  {
+   "code": "PHR V01",
+   "title": "Viva"
+  },
+  {
+   "code": "PHR 211",
+   "title": "Inorganic Pharmacy"
+  },
+  {
+   "code": "PHR 211L",
+   "title": "Inorganic Pharmacy Lab"
+  },
+  {
+   "code": "PHR 212",
+   "title": "Basic Biochemistry"
+  },
+  {
+   "code": "PHR 212L",
+   "title": "Basic Biochemistry Lab"
+  },
+  {
+   "code": "PHR 213",
+   "title": "Physiology II"
+  },
+  {
+   "code": "PHR 213L",
+   "title": "Physiology II Lab"
+  },
+  {
+   "code": "PHR 214",
+   "title": "Physical Pharmacy II"
+  },
+  {
+   "code": "PHR 214L",
+   "title": "Physical Pharmacy II Lab"
+  },
+  {
+   "code": "PHR 215",
+   "title": "Pharmacognosy II"
+  },
+  {
+   "code": "PHR 216",
+   "title": "Clinical Pathology"
+  },
+  {
+   "code": "PHR 221",
+   "title": "Pharmacology-I"
+  },
+  {
+   "code": "PHR 221L",
+   "title": "Pharmacology-I Lab"
+  },
+  {
+   "code": "PHR 222",
+   "title": "Molecular Biology and Genomics"
+  },
+  {
+   "code": "PHR 223",
+   "title": "Pharmaceutical Microbiology I"
+  },
+  {
+   "code": "PHR 223L",
+   "title": "Pharmaceutical Microbiology I Lab"
+  },
+  {
+   "code": "PHR 224",
+   "title": "Pharmaceutical Engineering-I"
+  },
+  {
+   "code": "PHR 225",
+   "title": "Pharmaceutical Technology-I"
+  },
+  {
+   "code": "PHR 225L",
+   "title": "Pharmaceutical Technology-I Lab"
+  },
+  {
+   "code": "PHR V02",
+   "title": "Viva"
+  },
+  {
+   "code": "PHR 311",
+   "title": "Pharmacology II"
+  },
+  {
+   "code": "PHR 311L",
+   "title": "Pharmacology II Lab"
+  },
+  {
+   "code": "PHR 312",
+   "title": "Pharmaceutical Analysis I"
+  },
+  {
+   "code": "PHR 313",
+   "title": "Pharmaceutical Microbiology II"
+  },
+  {
+   "code": "PHR 314",
+   "title": "Pharmaceutical Biotechnology"
+  },
+  {
+   "code": "PHR 315",
+   "title": "Pharmaceutical Engineering-II"
+  },
+  {
+   "code": "PHR 316",
+   "title": "Pharmaceutical Technology II"
+  },
+  {
+   "code": "PHR 316L",
+   "title": "Pharmaceutical Technology II Lab"
+  },
+  {
+   "code": "PHR 321",
+   "title": "Pharmacology III"
+  },
+  {
+   "code": "PHR 322",
+   "title": "Pharmaceutical Analysis II"
+  },
+  {
+   "code": "PHR 322L",
+   "title": "Pharmaceutical Analysis II Lab"
+  },
+  {
+   "code": "PHR 323",
+   "title": "Medicinal Chemistry I"
+  },
+  {
+   "code": "PHR 323L",
+   "title": "Medicinal Chemistry I Lab"
+  },
+  {
+   "code": "PHR 324",
+   "title": "Biopharmaceutics & Pharmacokinetics I"
+  },
+  {
+   "code": "PHR 324L",
+   "title": "Biopharmaceutics & Pharmacokinetics I Lab"
+  },
+  {
+   "code": "PHR 325",
+   "title": "Pharmaceutical Technology III"
+  },
+  {
+   "code": "PHR 325L",
+   "title": "Pharmaceutical Technology III Lab"
+  },
+  {
+   "code": "PHR 326",
+   "title": "Nutraceuticals and Alternative Medicine"
+  },
+  {
+   "code": "PHR V03",
+   "title": "Viva Voce"
+  },
+  {
+   "code": "PHR 411",
+   "title": "Hospital and Community Pharmacy"
+  },
+  {
+   "code": "PHR 411L",
+   "title": "Hospital and Community Pharmacy Lab"
+  },
+  {
+   "code": "PHR 412",
+   "title": "Advanced Pharmaceutical Analysis"
+  },
+  {
+   "code": "PHR 413",
+   "title": "Medicinal Chemistry II"
+  },
+  {
+   "code": "PHR 413L",
+   "title": "Medicinal Chemistry II Lab"
+  },
+  {
+   "code": "PHR 414",
+   "title": "Biopharmaceutics & Pharmacokinetics II"
+  },
+  {
+   "code": "PHR 414L",
+   "title": "Biopharmaceutics & Pharmacokinetics II Lab"
+  },
+  {
+   "code": "PHR 415",
+   "title": "Pharmaceutical Quality Assurance"
+  },
+  {
+   "code": "PHR 416",
+   "title": "Cosmetology"
+  },
+  {
+   "code": "PHR 416L",
+   "title": "Cosmetology Lab"
+  },
+  {
+   "code": "PHR 421",
+   "title": "Clinical Pharmacy & Toxicology"
+  },
+  {
+   "code": "PHR 422",
+   "title": "Pharmaceutical Regulatory Affairs"
+  },
+  {
+   "code": "PHR 423",
+   "title": "Pharmaceutical Marketing & Management"
+  },
+  {
+   "code": "PHR 424",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "PHR 425",
+   "title": "Project & Dissertation"
+  },
+  {
+   "code": "PHR 426",
+   "title": "Industrial Training"
+  },
+  {
+   "code": "PHR V04",
+   "title": "Viva Voce"
+  }
+ ],
+ "Biochemistry": [
+  {
+   "code": "BB 111",
+   "title": "Biophysical Chemistry-I"
+  },
+  {
+   "code": "BB 112",
+   "title": "Bioorganic Chemistry-I"
+  },
+  {
+   "code": "BB 113",
+   "title": "Basic Biochemistry"
+  },
+  {
+   "code": "BB 114",
+   "title": "Introductory Biotechnology"
+  },
+  {
+   "code": "BB 115",
+   "title": "University English"
+  },
+  {
+   "code": "BB 116",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 121",
+   "title": "Biophysical Chemistry-II"
+  },
+  {
+   "code": "BB 122",
+   "title": "Bioorganic Chemistry-II"
+  },
+  {
+   "code": "BB 123",
+   "title": "Basic Microbiology"
+  },
+  {
+   "code": "BB 124",
+   "title": "Human Physiology-I"
+  },
+  {
+   "code": "BB 125",
+   "title": "Enzymology-I"
+  },
+  {
+   "code": "BB 126",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 211",
+   "title": "Enzymology - II"
+  },
+  {
+   "code": "BB 212",
+   "title": "Biomolecules - I"
+  },
+  {
+   "code": "BB 213",
+   "title": "Metabolism - IA"
+  },
+  {
+   "code": "BB 214",
+   "title": "Human Physiology - II"
+  },
+  {
+   "code": "BB 215",
+   "title": "Biostatistics"
+  },
+  {
+   "code": "BB 216",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 221",
+   "title": "Molecular Biology-I"
+  },
+  {
+   "code": "BB 222",
+   "title": "Biomolecules - II"
+  },
+  {
+   "code": "BB 223",
+   "title": "Metabolism - IB"
+  },
+  {
+   "code": "BB 224",
+   "title": "Human Nutrition"
+  },
+  {
+   "code": "BB 225",
+   "title": "Computer Science"
+  },
+  {
+   "code": "BB 226",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 311",
+   "title": "Metabolism-II"
+  },
+  {
+   "code": "BB 312",
+   "title": "Molecular Biology-II"
+  },
+  {
+   "code": "BB 313",
+   "title": "Pharmaceutical Chemistry"
+  },
+  {
+   "code": "BB 314",
+   "title": "Basic Immunology"
+  },
+  {
+   "code": "BB 315",
+   "title": "Endocrinology"
+  },
+  {
+   "code": "BB 316",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 321",
+   "title": "Cell Biology-I"
+  },
+  {
+   "code": "BB 322",
+   "title": "Clinical Biochemistry"
+  },
+  {
+   "code": "BB 323",
+   "title": "Molecular Genetics"
+  },
+  {
+   "code": "BB 324",
+   "title": "Analytical Methods in Biochemistry"
+  },
+  {
+   "code": "BB 325",
+   "title": "Plant Biochemistry"
+  },
+  {
+   "code": "BB 326",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 411",
+   "title": "Cell Biology-II"
+  },
+  {
+   "code": "BB 412",
+   "title": "Genetic Engineering-I"
+  },
+  {
+   "code": "BB 413",
+   "title": "Immunogenetics"
+  },
+  {
+   "code": "BB 414",
+   "title": "Virology"
+  },
+  {
+   "code": "BB 415",
+   "title": "Environmental Biotechnology"
+  },
+  {
+   "code": "BB 416",
+   "title": "Practical/ Sessional"
+  },
+  {
+   "code": "BB 421",
+   "title": "Genetic Engineering-II"
+  },
+  {
+   "code": "BB 422",
+   "title": "Biotechnology of Microbial System"
+  },
+  {
+   "code": "BB 423",
+   "title": "Spectroscopy"
+  },
+  {
+   "code": "BB 424",
+   "title": "Cancer Biology"
+  },
+  {
+   "code": "BB 425",
+   "title": "Practical/ Sessional"
+  }
+ ],
+ "BBA": [
+  {
+   "code": "041-BA-101",
+   "title": "Introduction to Social Sciences"
+  },
+  {
+   "code": "041-BA-104",
+   "title": "Remedial English"
+  },
+  {
+   "code": "041-BA-201",
+   "title": "Ethics and Governance"
+  },
+  {
+   "code": "041-BA-301",
+   "title": "Introduction to Computer"
+  },
+  {
+   "code": "041-BA-303",
+   "title": "Bangladesh Studies"
+  },
+  {
+   "code": "041-BA-401",
+   "title": "Environmental Science and Sustainability"
+  },
+  {
+   "code": "041-BA-504",
+   "title": "Computer Applications in Business"
+  },
+  {
+   "code": "041-BA-601",
+   "title": "Principles of Public Relations"
+  },
+  {
+   "code": "041-BA-701",
+   "title": "Career Planning and Development"
+  },
+  {
+   "code": "041-BA-102",
+   "title": "Introduction to Business"
+  },
+  {
+   "code": "041-BA-103",
+   "title": "Financial Accounting-1"
+  },
+  {
+   "code": "041-BA-105",
+   "title": "Business Mathematics"
+  },
+  {
+   "code": "041-BA-202",
+   "title": "Business Communication"
+  },
+  {
+   "code": "041-BA-203",
+   "title": "Financial Accounting -2"
+  },
+  {
+   "code": "041-BA-204",
+   "title": "Principles of Marketing"
+  },
+  {
+   "code": "041-BA-205",
+   "title": "Principles of Management"
+  },
+  {
+   "code": "041-BA-206",
+   "title": "Business Statistics"
+  },
+  {
+   "code": "041-BA-302",
+   "title": "Business Environment"
+  },
+  {
+   "code": "041-BA-304",
+   "title": "Organizational Behavior"
+  },
+  {
+   "code": "041-BA-305",
+   "title": "Microeconomics"
+  },
+  {
+   "code": "041-BA-402",
+   "title": "Business Law"
+  },
+  {
+   "code": "041-BA-403",
+   "title": "Macroeconomics"
+  },
+  {
+   "code": "041-BA-404",
+   "title": "Auditing"
+  },
+  {
+   "code": "041-BA-405",
+   "title": "Introduction to Finance"
+  },
+  {
+   "code": "041-BA-406",
+   "title": "Operations Research"
+  },
+  {
+   "code": "041-BA-501",
+   "title": "Cost Accounting"
+  },
+  {
+   "code": "041-BA-502",
+   "title": "Operations Management"
+  },
+  {
+   "code": "041-BA-503",
+   "title": "International Business"
+  },
+  {
+   "code": "041-BA-505",
+   "title": "Taxation"
+  },
+  {
+   "code": "041-BA-602",
+   "title": "Human Resource Management"
+  },
+  {
+   "code": "041-BA-603",
+   "title": "Principles of Banking"
+  },
+  {
+   "code": "041-BA-604",
+   "title": "Management Science"
+  },
+  {
+   "code": "041-BA-605",
+   "title": "Financial Management"
+  },
+  {
+   "code": "041-BA-606",
+   "title": "Marketing Management"
+  },
+  {
+   "code": "041-BA-702",
+   "title": "Entrepreneurship Development"
+  },
+  {
+   "code": "041-BA-703",
+   "title": "Principles of Insurance"
+  },
+  {
+   "code": "041-BA-704",
+   "title": "Management Accounting"
+  },
+  {
+   "code": "041-BA-705",
+   "title": "Management Information Systems"
+  },
+  {
+   "code": "041-BA-706",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "041-BAM-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAM-802",
+   "title": "Consumer Behavior"
+  },
+  {
+   "code": "041-BAM-803",
+   "title": "Service Marketing"
+  },
+  {
+   "code": "041-BAM-804",
+   "title": "Marketing Research"
+  },
+  {
+   "code": "041-BAM-805",
+   "title": "Advertising and Sales Promotion"
+  },
+  {
+   "code": "041-BAM-806",
+   "title": "International Marketing"
+  },
+  {
+   "code": "041-BAM-807",
+   "title": "Brand Management"
+  },
+  {
+   "code": "041-BAM-808",
+   "title": "Distribution Management"
+  },
+  {
+   "code": "041-BAM-809",
+   "title": "Sales Management"
+  },
+  {
+   "code": "041-BAM-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041-BAH-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAH-802",
+   "title": "Industrial Relations"
+  },
+  {
+   "code": "041-BAH-803",
+   "title": "Compensation Management"
+  },
+  {
+   "code": "041-BAH-804",
+   "title": "Human Resource Information System"
+  },
+  {
+   "code": "041-BAH-805",
+   "title": "Industrial and Labor Laws"
+  },
+  {
+   "code": "041-BAH-806",
+   "title": "Training and Development"
+  },
+  {
+   "code": "041-BAH-807",
+   "title": "Leadership"
+  },
+  {
+   "code": "041-BAH-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041-BAA-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAA-802",
+   "title": "Accounting Theory"
+  },
+  {
+   "code": "041-BAA-803",
+   "title": "Accounting for Non-profit Organization"
+  },
+  {
+   "code": "041-BAA-804",
+   "title": "Income Tax Law and Practice"
+  },
+  {
+   "code": "041-BAA-805",
+   "title": "Bank and Insurance Accounts"
+  },
+  {
+   "code": "041-BAA-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041-BAI-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAI-802",
+   "title": "E-commerce"
+  },
+  {
+   "code": "041-BAI-803",
+   "title": "Requirement Analysis & Business Automation"
+  },
+  {
+   "code": "041-BAI-804",
+   "title": "Database Management"
+  },
+  {
+   "code": "041-BAI-805",
+   "title": "Enterprise Resource Planning"
+  },
+  {
+   "code": "041-BAI-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041-BAE-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAE-802",
+   "title": "Innovation for Entrepreneurship"
+  },
+  {
+   "code": "041-BAE-803",
+   "title": "Marketing for Entrepreneurship"
+  },
+  {
+   "code": "041-BAE-804",
+   "title": "Accounting for Entrepreneurship"
+  },
+  {
+   "code": "041-BAE-805",
+   "title": "Finance for Entrepreneurship"
+  },
+  {
+   "code": "041-BAE-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041RM101",
+   "title": "Supply Chain Management"
+  },
+  {
+   "code": "041RM102",
+   "title": "Managerial Economics"
+  },
+  {
+   "code": "041RM103",
+   "title": "Managerial Finance"
+  },
+  {
+   "code": "041RM104",
+   "title": "Industrial and Labor Law"
+  },
+  {
+   "code": "041RM105",
+   "title": "Professional Ethics and Social Issues"
+  },
+  {
+   "code": "041RM201",
+   "title": "Total Quality Management"
+  },
+  {
+   "code": "041RM202",
+   "title": "Business Plan Development"
+  },
+  {
+   "code": "041RM203",
+   "title": "Corporate Governance"
+  },
+  {
+   "code": "041RM204",
+   "title": "Merchandizing Operations"
+  },
+  {
+   "code": "041RM205",
+   "title": "Change Management"
+  },
+  {
+   "code": "041M101",
+   "title": "Industrial and Labor Law"
+  },
+  {
+   "code": "041M102",
+   "title": "Financial and Managerial Accounting"
+  },
+  {
+   "code": "041M103",
+   "title": "Managerial Communication"
+  },
+  {
+   "code": "041M104",
+   "title": "Management and Organizational Behavior"
+  },
+  {
+   "code": "041M105",
+   "title": "Professional Ethics and Social Issues"
+  },
+  {
+   "code": "041M201",
+   "title": "Supply Chain Management"
+  },
+  {
+   "code": "041M202",
+   "title": "Managerial Economics"
+  },
+  {
+   "code": "041M203",
+   "title": "Management Information Systems"
+  },
+  {
+   "code": "041M204",
+   "title": "Marketing Management"
+  },
+  {
+   "code": "041M205",
+   "title": "Business Statistics"
+  },
+  {
+   "code": "041M301",
+   "title": "Managerial Finance"
+  },
+  {
+   "code": "041M302",
+   "title": "Human Resource Management"
+  },
+  {
+   "code": "041M303",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "041M304",
+   "title": "International Business Management"
+  },
+  {
+   "code": "041M305",
+   "title": "Sustainable Development"
+  },
+  {
+   "code": "041EM101",
+   "title": "Management and Organizational Behavior"
+  },
+  {
+   "code": "041EM102",
+   "title": "Managerial Economics"
+  },
+  {
+   "code": "041EM103",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "041EM104",
+   "title": "Financial and Managerial Accounting"
+  },
+  {
+   "code": "041EM105",
+   "title": "Professional Ethics and Social Issues"
+  },
+  {
+   "code": "041EM201",
+   "title": "Human Resource Management"
+  },
+  {
+   "code": "041EM202",
+   "title": "Marketing Management"
+  },
+  {
+   "code": "041EM203",
+   "title": "International Business Management"
+  },
+  {
+   "code": "041EM204",
+   "title": "Managerial Finance"
+  },
+  {
+   "code": "041EM205",
+   "title": "Sustainable Development"
+  },
+  {
+   "code": "041SCM401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041SCM403",
+   "title": "Project Management"
+  },
+  {
+   "code": "041SCM421",
+   "title": "Procurement and Global Sourcing"
+  },
+  {
+   "code": "041SCM422",
+   "title": "Logistics and Distribution Management"
+  },
+  {
+   "code": "041SCM423",
+   "title": "Material Management"
+  },
+  {
+   "code": "041SCM424",
+   "title": "Strategic Supply Chain Management"
+  },
+  {
+   "code": "041SCM425",
+   "title": "Purchasing and Demand Management"
+  },
+  {
+   "code": "041SCM426",
+   "title": "Quality Management"
+  },
+  {
+   "code": "041SCM427",
+   "title": "Operations Planning and Control"
+  },
+  {
+   "code": "041SCM500",
+   "title": "Research Project and Defense"
+  },
+  {
+   "code": "041MKT401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041MKT431",
+   "title": "Brand Management"
+  },
+  {
+   "code": "041MKT432",
+   "title": "Consumer Behavior"
+  },
+  {
+   "code": "041MKT433",
+   "title": "Marketing Research"
+  },
+  {
+   "code": "041MKT434",
+   "title": "International Marketing"
+  },
+  {
+   "code": "041MKT435",
+   "title": "Product Planning and Development"
+  },
+  {
+   "code": "041MKT436",
+   "title": "E-Marketing"
+  },
+  {
+   "code": "041MKT437",
+   "title": "Strategic Marketing"
+  },
+  {
+   "code": "041MKT438",
+   "title": "Advertising"
+  },
+  {
+   "code": "041MKT439",
+   "title": "Marketing Communication"
+  },
+  {
+   "code": "041MKT440",
+   "title": "Environmental Marketing"
+  },
+  {
+   "code": "041MKT500",
+   "title": "Research Project and Defense"
+  },
+  {
+   "code": "041HRM401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041HRM446",
+   "title": "Conflict and Crisis Management"
+  },
+  {
+   "code": "041HRM447",
+   "title": "Human Resources Training and Development"
+  },
+  {
+   "code": "041HRM448",
+   "title": "Leadership"
+  },
+  {
+   "code": "041HRM449",
+   "title": "Compliance Management"
+  },
+  {
+   "code": "041HRM450",
+   "title": "Human Resource Accounting System"
+  },
+  {
+   "code": "041HRM451",
+   "title": "Manpower Planning and Personnel Policy"
+  },
+  {
+   "code": "041HRM452",
+   "title": "Industrial Relations"
+  },
+  {
+   "code": "041HRM453",
+   "title": "Industrial and Labor Law"
+  },
+  {
+   "code": "041HRM454",
+   "title": "Compensation Management"
+  },
+  {
+   "code": "041HRM455",
+   "title": "Human Behavior in Organization"
+  },
+  {
+   "code": "041HRM456",
+   "title": "Strategic Human Resource Management"
+  },
+  {
+   "code": "041HRM457",
+   "title": "International HRM"
+  },
+  {
+   "code": "041HRM458",
+   "title": "Industrial Management and Labor Relation"
+  },
+  {
+   "code": "041HRM459",
+   "title": "Entrepreneurship Development"
+  },
+  {
+   "code": "041HRM460",
+   "title": "Human Resources Information Systems"
+  },
+  {
+   "code": "041HRM500",
+   "title": "Research Project and Defense"
+  },
+  {
+   "code": "041MIS401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041MIS403",
+   "title": "Project Management"
+  },
+  {
+   "code": "041MIS465",
+   "title": "System Analysis and Design"
+  },
+  {
+   "code": "041MIS466",
+   "title": "Database Management"
+  },
+  {
+   "code": "041MIS467",
+   "title": "Data Communication System"
+  },
+  {
+   "code": "041MIS468",
+   "title": "Web Development"
+  },
+  {
+   "code": "041MIS469",
+   "title": "Computer Based Simulation System"
+  },
+  {
+   "code": "041MIS470",
+   "title": "Management Information System"
+  },
+  {
+   "code": "041MIS471",
+   "title": "Advanced Management Information Systems"
+  },
+  {
+   "code": "041MIS472",
+   "title": "Design Support and Expert Systems"
+  },
+  {
+   "code": "041MIS473",
+   "title": "Networking"
+  },
+  {
+   "code": "041MIS474",
+   "title": "Seminar on Advanced MIS"
+  },
+  {
+   "code": "041MIS475",
+   "title": "Computer Programming"
+  },
+  {
+   "code": "041MIS476",
+   "title": "E-Business and E-Commerce"
+  },
+  {
+   "code": "041MIS477",
+   "title": "Applied Artificial Intelligence"
+  },
+  {
+   "code": "041MIS500",
+   "title": "Research Project and Defense"
+  },
+  {
+   "code": "041ACC401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041ACC485",
+   "title": "Advanced Accounting"
+  },
+  {
+   "code": "041ACC486",
+   "title": "Costing and Budgetary Control"
+  },
+  {
+   "code": "041ACC487",
+   "title": "International Accounting"
+  },
+  {
+   "code": "041ACC488",
+   "title": "Auditing"
+  },
+  {
+   "code": "041ACC489",
+   "title": "Forensic Accounting"
+  },
+  {
+   "code": "041ACC490",
+   "title": "Accounting Theory"
+  },
+  {
+   "code": "041ACC491",
+   "title": "Taxation"
+  },
+  {
+   "code": "041ACC492",
+   "title": "Human Resource Accounting"
+  },
+  {
+   "code": "041ACC500",
+   "title": "Research Project and Defense"
+  }
+ ],
+ "Finance": [
+  {
+   "code": "041-BAF-801",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041-BAF-802",
+   "title": "Public Finance"
+  },
+  {
+   "code": "041-BAF-803",
+   "title": "Development Finance"
+  },
+  {
+   "code": "041-BAF-804",
+   "title": "Investment Analysis and Portfolio Management"
+  },
+  {
+   "code": "041-BAF-805",
+   "title": "Financial Derivatives"
+  },
+  {
+   "code": "041-BAF-806",
+   "title": "Project Management"
+  },
+  {
+   "code": "041-BAF-807",
+   "title": "International Finance"
+  },
+  {
+   "code": "041-BAF-808",
+   "title": "Money and Capital Markets"
+  },
+  {
+   "code": "041-BAF-810",
+   "title": "Internship Report and Defense"
+  },
+  {
+   "code": "041FIN401",
+   "title": "Strategic Management"
+  },
+  {
+   "code": "041FIN402",
+   "title": "International Finance"
+  },
+  {
+   "code": "041FIN403",
+   "title": "Project Management"
+  },
+  {
+   "code": "041FIN404",
+   "title": "Corporate Finance"
+  },
+  {
+   "code": "041FIN405",
+   "title": "Financial Derivatives and Engineering"
+  },
+  {
+   "code": "041FIN406",
+   "title": "Real Estate Finance"
+  },
+  {
+   "code": "041FIN407",
+   "title": "Financial Markets and Institutions"
+  },
+  {
+   "code": "041FIN408",
+   "title": "Case Studies in Finance"
+  },
+  {
+   "code": "041FIN409",
+   "title": "Insurance and Risk Management"
+  },
+  {
+   "code": "041FIN410",
+   "title": "Credit Management"
+  },
+  {
+   "code": "041FIN411",
+   "title": "Advanced Financial Analysis and Control"
+  },
+  {
+   "code": "041FIN412",
+   "title": "Investment and Portfolio Management"
+  },
+  {
+   "code": "041FIN413",
+   "title": "Financial Decision Making"
+  },
+  {
+   "code": "041FIN414",
+   "title": "International Banking"
+  },
+  {
+   "code": "041FIN415",
+   "title": "Advanced Financial Management"
+  },
+  {
+   "code": "041FIN416",
+   "title": "Corporate Governance and Company Law"
+  },
+  {
+   "code": "041FIN417",
+   "title": "Special Tools in Finance"
+  },
+  {
+   "code": "041FIN500",
+   "title": "Research Project and Defense"
+  },
+  {
+   "code": "041MBM101",
+   "title": "Islamic Banking"
+  },
+  {
+   "code": "041MBM102",
+   "title": "General Banking"
+  },
+  {
+   "code": "041MBM103",
+   "title": "Credit Management"
+  },
+  {
+   "code": "041MBM104",
+   "title": "Bank Marketing"
+  },
+  {
+   "code": "041MBM105",
+   "title": "Banking Communication"
+  },
+  {
+   "code": "041MBM201",
+   "title": "E-banking"
+  },
+  {
+   "code": "041MBM202",
+   "title": "Insurance in Banking"
+  },
+  {
+   "code": "041MBM203",
+   "title": "Central Banking"
+  },
+  {
+   "code": "041MBM204",
+   "title": "Import and Export Management"
+  },
+  {
+   "code": "041MBM205",
+   "title": "Professional Ethics and Social Issue"
+  },
+  {
+   "code": "041MBM301",
+   "title": "Merchant Banking"
+  },
+  {
+   "code": "041MBM302",
+   "title": "Project Management"
+  },
+  {
+   "code": "041MBM303",
+   "title": "Risk Management"
+  },
+  {
+   "code": "041MBM304",
+   "title": "Banking Law"
+  },
+  {
+   "code": "041MBM305",
+   "title": "Sustainable Development"
+  },
+  {
+   "code": "041MBM306",
+   "title": "Financial Accounting in Bank"
+  },
+  {
+   "code": "041MBM307",
+   "title": "Managerial Economics"
+  },
+  {
+   "code": "041MBM308",
+   "title": "Human Research Planning in Banks"
+  },
+  {
+   "code": "041MBM309",
+   "title": "Theory and Practice of Banking"
+  },
+  {
+   "code": "041MBM320",
+   "title": "Research Project and Defense"
+  }
+ ],
+ "English": [],
+ "PublicHealth": [
+  {
+   "code": "MPH 091-502",
+   "title": "Biostatistics-I"
+  },
+  {
+   "code": "MPH 091-503",
+   "title": "Research Methodology"
+  },
+  {
+   "code": "MPH 091-504",
+   "title": "Public Health Information, Education and Communication"
+  },
+  {
+   "code": "MPH 091-513",
+   "title": "Epidemiology-I"
+  },
+  {
+   "code": "MPH 091-514",
+   "title": "Reproductive and Child Health"
+  },
+  {
+   "code": "MPH 091-515",
+   "title": "Hospital Management"
+  },
+  {
+   "code": "MPH 091-517",
+   "title": "Occupational and Environmental Health"
+  },
+  {
+   "code": "MPH 091-5162",
+   "title": "Community Nutrition"
+  },
+  {
+   "code": "MPH 091-5131",
+   "title": "Epidemiology II"
+  },
+  {
+   "code": "MPH 091-5132",
+   "title": "Applied Epidemiology"
+  },
+  {
+   "code": "MPH 091-5133",
+   "title": "Advanced Biostatistics"
+  },
+  {
+   "code": "MPH 091-5141",
+   "title": "Gender and Population"
+  },
+  {
+   "code": "MPH 091-5142",
+   "title": "Safe Motherhood Initiative and Component"
+  },
+  {
+   "code": "MPH 091-5143",
+   "title": "Adolescent Health"
+  },
+  {
+   "code": "MPH 091-5151",
+   "title": "Healthcare System Management and Administration"
+  },
+  {
+   "code": "MPH 091-5153",
+   "title": "Human Resource Management"
+  },
+  {
+   "code": "MPH 091-5154",
+   "title": "Health Economics and Financing"
+  },
+  {
+   "code": "MPH 091-5161",
+   "title": "Food Safety and Hygiene"
+  },
+  {
+   "code": "MPH 091-5163",
+   "title": "Applied Nutrition"
+  },
+  {
+   "code": "MPH 091-5181",
+   "title": "Community Dentistry and Epidemiology of Dental Diseases"
+  },
+  {
+   "code": "MPH 091-5182",
+   "title": "Fundamentals of Dental Public Health Practice"
+  },
+  {
+   "code": "MPH 091-5183",
+   "title": "Implementing Strategy by Dental Service"
+  },
+  {
+   "code": "MPH 091-5134",
+   "title": "Epidemiology of CD and NCD"
+  },
+  {
+   "code": "MPH 091-5135",
+   "title": "Field Epidemiology"
+  },
+  {
+   "code": "MPH 091-405",
+   "title": "Medical Social Anthropology"
+  },
+  {
+   "code": "MPH 091-411",
+   "title": "Introduction to Demography"
+  },
+  {
+   "code": "MPH 091-501",
+   "title": "Introduction to Public Health"
+  },
+  {
+   "code": "MPH 091-429",
+   "title": "Global Health"
+  },
+  {
+   "code": "MPH 091-431",
+   "title": "Geriatrics"
+  },
+  {
+   "code": "MPH 091-5144",
+   "title": "Maternal and Child Nutrition"
+  },
+  {
+   "code": "MPH 091-423",
+   "title": "Social and Behavioral Aspect of Public Health"
+  },
+  {
+   "code": "MPH 091-424",
+   "title": "Ethics in Public Health Practice"
+  },
+  {
+   "code": "MPH 091-5165",
+   "title": "Nutrition, Education and Communication"
+  },
+  {
+   "code": "MPH 091-5184",
+   "title": "Oral Health and Diseases in Population"
+  },
+  {
+   "code": "MPH 091-5185",
+   "title": "Preventive Dentistry"
+  },
+  {
+   "code": "MPH 091-5192",
+   "title": "Public Health Policy - National and Global Perspective"
+  },
+  {
+   "code": "MPH 091-855",
+   "title": "Thesis"
+  },
+  {
+   "code": "MPH 091-888",
+   "title": "Practicum/Internship"
+  }
+ ],
+ "Science": []
+}
