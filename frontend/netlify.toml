@@ -4,11 +4,10 @@
 #    then commit this file and redeploy.
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-BACKEND.onrender.com/api/:splat"
+  to = "https://ustc-cover.onrender.com/api/:splat"
   status = 200
   force = true
 
-# 2) SPA fallback — every other route serves the app.
 [[redirects]]
   from = "/*"
   to = "/index.html"
