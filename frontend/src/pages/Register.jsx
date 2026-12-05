@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import localDepartments from '../data/departments.json';
 import { apiGet, apiPost } from '../lib/api';
 import { useAuth } from '../lib/auth';
 
@@ -9,7 +10,7 @@ const labelCls = 'mb-1 block text-xs font-semibold tracking-wide text-slate-600 
 export default function Register() {
   const { loginWith } = useAuth();
   const navigate = useNavigate();
-  const [departments, setDepartments] = useState([]);
+  const [departments, setDepartments] = useState(localDepartments);
   const [form, setForm] = useState({
     name: '', email: '', password: '',
     studentId: '', rollNo: '', department: 'CSE', semester: 'Spring 2026', section: '', batch: '',
@@ -19,7 +20,7 @@ export default function Register() {
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   useEffect(() => {
-    apiGet('/api/departments').then(setDepartments).catch(() => {});
+    apiGet('/api/departments').then((list) => { if (Array.isArray(list) && list.length) setDepartments(list); }).catch(() => {});
   }, []);
 
   const submit = async (e) => {

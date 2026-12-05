@@ -88,6 +88,8 @@ Restart the backend, then sign in with that email/password — you will land in 
 
 All seeded data comes from the public USTC website (**ustc.ac.bd**) — department pages, faculty lists and official curriculum PDFs — captured December 2026. Nothing was invented: where a designation could not be verified from a published page it is stored empty, and unverified emails are omitted (only one teacher email was verified from an official USTC profile page and included).
 
+The same seed files are also bundled in `frontend/src/data/`: the frontend uses the API when it responds, and falls back to the bundled copy when the backend is unreachable or returns nothing — so a frontend-only deploy (e.g. Netlify) still shows department names and teacher/course suggestions.
+
 Seeded in `backend/data/`:
 
 - **Departments (10):** CSE, EEE, ETE (B.Sc. in EIT), Pharmacy, Biochemistry & Biotechnology, Business Administration, Finance & Banking, English Language & Literature, Public Health, Science (Allied)
@@ -132,4 +134,3 @@ ustc-cover-page/
         ├── pages/       # Landing, Create, Login, Register, Profile, History, Admin
         └── lib/         # api.js, auth.jsx, export.js
 ```
-# ustc-cover

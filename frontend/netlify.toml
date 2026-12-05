@@ -1,0 +1,15 @@
+# Netlify config for the USTC Cover Page frontend (Base directory = frontend)
+# 1) Proxy API calls to the separately hosted backend (Render).
+#    Replace YOUR-BACKEND with the real backend URL after deploying the backend,
+#    then commit this file and redeploy.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# 2) SPA fallback — every other route serves the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

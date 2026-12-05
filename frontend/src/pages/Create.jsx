@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import CoverPreview from '../components/CoverPreview';
+import localDepartments from '../data/departments.json';
+import localTeachers from '../data/teachers.json';
+import localCourses from '../data/courses.json';
 import { apiGet, apiPost } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { downloadCoverJPG, downloadCoverPDF, downloadMergedPDF } from '../lib/export';
@@ -84,7 +87,9 @@ export default function Create() {
   const { user } = useAuth();
   const [params] = useSearchParams();
   const location = useLocation();
-  const [departments, setDepartments] = useState([]);
+  // Bundled seed data is the starting state so the form (department names,
+  // suggestions) works even on a frontend-only deploy with no backend.
+  const [departments, setDepartments] = useState(localDepartments);
   const [teachers, setTeachers] = useState([]);
   const [courses, setCourses] = useState([]);
   const [data, setData] = useState(() => {
@@ -101,7 +106,12 @@ export default function Create() {
   const set = (k, v) => setData((d) => ({ ...d, [k]: v }));
 
   useEffect(() => {
-    apiGet('/api/departments').then(setDepartments).catch(() => {});
+    // API is the primary source; keep the bundled copy if it fails or is empty.
+    apiGet('/api/departments')
+      .then((list) => {
+        if (Array.isArray(list) && list.length) setDepartments(list);
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -121,8 +131,14 @@ export default function Create() {
   }, [user]);
 
   useEffect(() => {
-    apiGet(`/api/teachers?department=${encodeURIComponent(data.department)}`).then(setTeachers).catch(() => setTeachers([]));
-    apiGet(`/api/courses?department=${encodeURIComponent(data.department)}`).then(setCourses).catch(() => setCourses([]));
+    const fallbackTeachers = localTeachers.filter((t) => t.department === data.department);
+    const fallbackCourses = localCourses[data.department] || [];
+    apiGet(`/api/teachers?department=${encodeURIComponent(data.department)}`)
+      .then((list) => setTeachers(Array.isArray(list) && list.length ? list : fallbackTeachers))
+      .catch(() => setTeachers(fallbackTeachers));
+    apiGet(`/api/courses?department=${encodeURIComponent(data.department)}`)
+      .then((list) => setCourses(Array.isArray(list) && list.length ? list : fallbackCourses))
+      .catch(() => setCourses(fallbackCourses));
   }, [data.department]);
 
   const dept = departments.find((d) => d.code === data.department);

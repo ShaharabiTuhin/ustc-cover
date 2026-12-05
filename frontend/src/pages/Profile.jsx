@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import localDepartments from '../data/departments.json';
 import { apiGet, apiPut } from '../lib/api';
 import { useAuth } from '../lib/auth';
 
@@ -7,12 +8,12 @@ const labelCls = 'mb-1 block text-xs font-semibold tracking-wide text-slate-600 
 
 export default function Profile() {
   const { user, setUser } = useAuth();
-  const [departments, setDepartments] = useState([]);
+  const [departments, setDepartments] = useState(localDepartments);
   const [form, setForm] = useState(null);
   const [note, setNote] = useState('');
 
   useEffect(() => {
-    apiGet('/api/departments').then(setDepartments).catch(() => {});
+    apiGet('/api/departments').then((list) => { if (Array.isArray(list) && list.length) setDepartments(list); }).catch(() => {});
   }, []);
 
   useEffect(() => {
