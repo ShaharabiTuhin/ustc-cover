@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function Footer() {
   return (
     <footer className="bg-ustc-navy text-emerald-50/80">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <span className="inline-block rounded-md bg-white px-2 py-1">
             <img src="/ustc-wordmark.png" alt="USTC" className="h-8 w-auto" />
@@ -32,10 +32,20 @@ export default function Footer() {
             Chattogram 4202, Bangladesh
           </p>
         </div>
+        <div className="text-sm">
+          <h4 className="mb-2 font-semibold text-white">Developer</h4>
+          <p className="font-semibold text-white">Gazi Shaharabi Anwar Tuhin</p>
+          <p className="mt-1 text-xs">Full-Stack Developer &amp; AI Researcher</p>
+          <div className="mt-3 flex flex-wrap gap-x-3 text-xs">
+            <a className="hover:text-white" href="https://www.stuhin.tech/" target="_blank" rel="noreferrer">Portfolio</a>
+            <a className="hover:text-white" href="https://github.com/ShaharabiTuhin" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="hover:text-white" href="https://www.linkedin.com/in/shaharabi/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} USTC Cover Page. Made for USTC students.</p>
+          <p>© {new Date().getFullYear()} USTC Cover Page. Developed by Gazi Shaharabi Anwar Tuhin.</p>
           <p className="text-emerald-50/60">This is a student project and is not officially affiliated with USTC.</p>
         </div>
       </div>
