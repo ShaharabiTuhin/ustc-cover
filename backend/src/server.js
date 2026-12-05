@@ -37,6 +37,7 @@ function loadDb() {
   const db = {
     users: [],
     covers: [],
+    requests: [],
     broadcasts: [],
     downloads: 0,
     teachers: seedTeachers,
@@ -53,6 +54,10 @@ function saveDb(db) {
 
 const db = loadDb();
 const persist = () => saveDb(db);
+if (!Array.isArray(db.requests)) {
+  db.requests = [];
+  persist();
+}
 
 const app = express();
 app.use(cors());
@@ -227,6 +232,36 @@ app.post('/api/covers/download', (req, res) => {
   res.json({ downloads: db.downloads });
 });
 
+// ---------- user requests ----------
+app.post('/api/requests', auth, (req, res) => {
+  const user = db.users.find((u) => u.id === req.user.id);
+  if (!user) return res.status(403).json({ message: 'A registered account is required to submit a request' });
+
+  const type = clean(req.body.type);
+  const title = clean(req.body.title);
+  const details = clean(req.body.details);
+  if (!['suggestion', 'update'].includes(type)) return res.status(400).json({ message: 'Choose a suggestion or update request' });
+  if (!title) return res.status(400).json({ message: 'A request title is required' });
+  if (title.length > 120) return res.status(400).json({ message: 'Request title must be 120 characters or fewer' });
+  if (!details) return res.status(400).json({ message: 'Request details are required' });
+  if (details.length > 2000) return res.status(400).json({ message: 'Request details must be 2000 characters or fewer' });
+
+  const request = {
+    id: crypto.randomUUID(),
+    userId: user.id,
+    userName: user.name,
+    userEmail: user.email,
+    type,
+    title,
+    details,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
+  };
+  db.requests.push(request);
+  persist();
+  return res.status(201).json(request);
+});
+
 // ---------- admin ----------
 app.get('/api/admin/stats', auth, adminOnly, (req, res) => {
   res.json({
@@ -238,6 +273,10 @@ app.get('/api/admin/stats', auth, adminOnly, (req, res) => {
     departments: db.departments.length,
     broadcasts: db.broadcasts.length,
   });
+});
+
+app.get('/api/admin/requests', auth, adminOnly, (req, res) => {
+  res.json([...db.requests].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
 });
 
 app.post('/api/admin/teachers', auth, adminOnly, (req, res) => {

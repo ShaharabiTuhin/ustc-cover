@@ -9,6 +9,7 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import History from './pages/History';
 import Admin from './pages/Admin';
+import Requests from './pages/Requests';
 import { AuthProvider, useAuth } from './lib/auth';
 
 function Protected({ children }) {
@@ -52,6 +53,14 @@ export default function App() {
                 element={
                   <Protected>
                     <History />
+                  </Protected>
+                }
+              />
+              <Route
+                path="/requests"
+                element={
+                  <Protected>
+                    <Requests />
                   </Protected>
                 }
               />

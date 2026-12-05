@@ -5,7 +5,7 @@ const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 t
 const btnCls = 'rounded-lg bg-ustc-green px-4 py-2 text-sm font-bold text-white hover:bg-ustc-deep disabled:opacity-50';
 const ghostCls = 'rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50';
 
-const TABS = ['Overview', 'Teachers', 'Courses', 'Departments', 'Broadcasts', 'Users'];
+const TABS = ['Overview', 'Teachers', 'Courses', 'Departments', 'Broadcasts', 'Users', 'Requests'];
 
 export default function Admin() {
   const [tab, setTab] = useState('Overview');
@@ -15,6 +15,7 @@ export default function Admin() {
   const [courses, setCourses] = useState([]);
   const [broadcasts, setBroadcasts] = useState([]);
   const [users, setUsers] = useState([]);
+  const [requests, setRequests] = useState([]);
   const [teacherQuery, setTeacherQuery] = useState('');
   const [teacherForm, setTeacherForm] = useState({ name: '', designation: '', department: 'CSE', email: '' });
   const [editingTeacher, setEditingTeacher] = useState(null);
@@ -31,6 +32,7 @@ export default function Admin() {
     apiGet('/api/courses').then(setCourses).catch(() => {});
     apiGet('/api/admin/broadcasts').then(setBroadcasts).catch(() => {});
     apiGet('/api/admin/users').then(setUsers).catch(() => {});
+    apiGet('/api/admin/requests').then(setRequests).catch(() => {});
   };
   useEffect(loadAll, []);
 
@@ -366,6 +368,38 @@ export default function Admin() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {tab === 'Requests' && (
+        <ul className="mt-6 space-y-3">
+          {requests.map((request) => (
+            <li key={request.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-ustc-deep">
+                    {request.type === 'update' ? 'Update request' : 'Suggestion'}
+                  </span>
+                  <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                    {request.status}
+                  </span>
+                </div>
+                <time className="text-xs text-slate-500" dateTime={request.createdAt}>
+                  {new Date(request.createdAt).toLocaleString()}
+                </time>
+              </div>
+              <h3 className="mt-3 font-semibold text-slate-800">{request.title}</h3>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-600">{request.details}</p>
+              <p className="mt-3 text-xs text-slate-500">
+                Submitted by <span className="font-semibold text-slate-700">{request.userName}</span> ({request.userEmail})
+              </p>
+            </li>
+          ))}
+          {requests.length === 0 && (
+            <li className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+              No suggestions or update requests yet.
+            </li>
+          )}
+        </ul>
       )}
     </main>
   );

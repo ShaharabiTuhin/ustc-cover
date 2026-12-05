@@ -30,6 +30,11 @@ export default function Header() {
               My Covers
             </NavLink>
           )}
+          {user?.role === 'student' && (
+            <NavLink to="/requests" className={linkCls}>
+              Suggestions
+            </NavLink>
+          )}
           {user?.role === 'admin' && (
             <NavLink to="/admin" className={linkCls}>
               Admin
@@ -80,6 +85,11 @@ export default function Header() {
         {user && (
           <NavLink to="/history" className={linkCls}>
             My Covers
+          </NavLink>
+        )}
+        {user?.role === 'student' && (
+          <NavLink to="/requests" className={linkCls}>
+            Suggestions
           </NavLink>
         )}
         {user?.role === 'admin' && (
