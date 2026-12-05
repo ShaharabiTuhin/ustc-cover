@@ -187,6 +187,8 @@ export default function Create() {
       else if (kind === 'merge') {
         const file = fileRef.current?.files?.[0];
         await downloadMergedPDF(el, filename().replace(/\.pdf$/, '_with_assignment.pdf'), file);
+        // The uploaded file is never stored anywhere — clear it after use.
+        if (fileRef.current) fileRef.current.value = '';
       }
       countDownload();
       setNote('Download started. Check your downloads folder.');

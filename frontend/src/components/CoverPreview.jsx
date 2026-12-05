@@ -7,6 +7,8 @@
 // dotted blanks for empty fields, Date of Submission bottom-left and a
 // black-bordered Remark box bottom-right, all inside a green double frame.
 // "classic" is a plainer single-frame navy variant.
+import { useLayoutEffect, useRef, useState } from 'react';
+
 export function formatDateBD(iso) {
   if (!iso) return '';
   const [y, m, d] = iso.split('-');
@@ -50,6 +52,25 @@ function Row({ label, value, bold = false, green = false }) {
 }
 
 export default function CoverPreview({ data, deptName, deptShort }) {
+  // --- Fit-to-one-page -------------------------------------------------------
+  // The sheet is exactly A4. When the content is tall (many lab-index rows or
+  // many group members), it used to grow past A4 and the exported PDF then
+  // squashed it back into one page, wrecking the format. Instead, the body
+  // content is now measured after every render and, only when it is too tall,
+  // scaled down just enough to fit one page — the frame, crest and page size
+  // never change, and ordinary covers render at 100% as before.
+  const fitRef = useRef(null);
+  const [fit, setFit] = useState({ scale: 1, height: null });
+  useLayoutEffect(() => {
+    const el = fitRef.current;
+    if (!el) return;
+    const AVAILABLE = 1005; // 297mm page minus .cover-body padding (17mm top + 14mm bottom), px @96dpi
+    const h = el.scrollHeight;
+    const scale = h > AVAILABLE ? Math.max(0.5, AVAILABLE / h) : 1;
+    const height = Math.round(h * scale);
+    setFit((prev) => (prev.scale === scale && prev.height === height ? prev : { scale, height }));
+  });
+
   const premium = data.design !== 'classic';
   const title = (TITLES[data.type] || TITLES.assignment)(data);
   const teacherLine = [data.teacherDesignation, deptShort, 'USTC'].filter(Boolean).join(', ');
@@ -80,6 +101,13 @@ export default function CoverPreview({ data, deptName, deptShort }) {
     { label: 'DEPARTMENT', value: deptFull },
   ];
 
+  // Density tiers for long lab-index tables: tighter cells mean the fit-to-page
+  // scaler above rarely has to shrink anything.
+  const rowCount = (data.experiments || []).length;
+  const cellPad = rowCount > 20 ? '0.8mm 1.6mm' : rowCount > 12 ? '1.1mm 1.8mm' : '1.6mm 2mm';
+  const tableFont = rowCount > 20 ? '9.5pt' : rowCount > 12 ? '10.5pt' : '11.5pt';
+  const memberCount = (data.members || []).length;
+
   const byRows = [
     { label: 'NAME', value: data.studentName, bold: true },
     { label: 'ID NO', value: data.studentId },
@@ -102,6 +130,15 @@ export default function CoverPreview({ data, deptName, deptShort }) {
       )}
 
       <div className="cover-body" style={{ textAlign: premium ? 'left' : 'center' }}>
+        <div style={{ height: fit.height ?? undefined }}>
+          <div
+            ref={fitRef}
+            style={{
+              transform: fit.scale < 1 ? `scale(${fit.scale})` : 'none',
+              transformOrigin: 'top left',
+              width: fit.scale < 1 ? `${100 / fit.scale}%` : '100%',
+            }}
+          >
         {/* Header */}
         <div style={{ textAlign: 'center' }}>
           <img
@@ -154,11 +191,11 @@ export default function CoverPreview({ data, deptName, deptShort }) {
 
         {/* Lab index table */}
         {data.type === 'lab-index' && (
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '6mm', fontSize: '11.5pt' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '6mm', fontSize: tableFont }}>
             <thead>
               <tr>
                 {['Exp. No', 'Experiment Name', 'Date', 'Page No', 'Remarks'].map((h) => (
-                  <th key={h} style={{ border: '1px solid #333', padding: '1.6mm 2mm', textAlign: 'left', background: '#eef7f1' }}>
+                  <th key={h} style={{ border: '1px solid #333', padding: cellPad, textAlign: 'left', background: '#eef7f1' }}>
                     {h}
                   </th>
                 ))}
@@ -167,16 +204,16 @@ export default function CoverPreview({ data, deptName, deptShort }) {
             <tbody>
               {(data.experiments || []).map((ex, i) => (
                 <tr key={i}>
-                  <td style={{ border: '1px solid #333', padding: '1.6mm 2mm' }}>{ex.no || i + 1}</td>
-                  <td style={{ border: '1px solid #333', padding: '1.6mm 2mm' }}>{ex.name}</td>
-                  <td style={{ border: '1px solid #333', padding: '1.6mm 2mm' }}>{formatDateBD(ex.date)}</td>
-                  <td style={{ border: '1px solid #333', padding: '1.6mm 2mm' }}>{ex.page || ''}</td>
-                  <td style={{ border: '1px solid #333', padding: '1.6mm 2mm' }} />
+                  <td style={{ border: '1px solid #333', padding: cellPad }}>{ex.no || i + 1}</td>
+                  <td style={{ border: '1px solid #333', padding: cellPad }}>{ex.name}</td>
+                  <td style={{ border: '1px solid #333', padding: cellPad }}>{formatDateBD(ex.date)}</td>
+                  <td style={{ border: '1px solid #333', padding: cellPad }}>{ex.page || ''}</td>
+                  <td style={{ border: '1px solid #333', padding: cellPad }} />
                 </tr>
               ))}
               {(data.experiments || []).length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ border: '1px solid #333', padding: '1.6mm 2mm', color: '#777' }}>
+                  <td colSpan={5} style={{ border: '1px solid #333', padding: cellPad, color: '#777' }}>
                     Add experiments from the form…
                   </td>
                 </tr>
@@ -213,7 +250,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
             <div style={{ marginTop: '3mm' }}>
               <p style={{ fontWeight: 'bold', margin: '0 0 1mm' }}>GROUP MEMBERS :</p>
               {(data.members || []).map((m, i) => (
-                <p key={i} style={{ margin: '1mm 0' }}>
+                <p key={i} style={{ margin: memberCount > 6 ? '0.5mm 0' : '1mm 0', fontSize: memberCount > 8 ? '11.5pt' : 'inherit' }}>
                   {i + 1}. {m.name}
                   {m.id ? ` — ID: ${m.id}` : ''}
                   {m.roll ? `, Roll: ${m.roll}` : ''}
@@ -238,6 +275,8 @@ export default function CoverPreview({ data, deptName, deptShort }) {
           </p>
           <div style={{ border: '1.5px solid #111', background: '#fff', width: '68mm', height: '30mm', padding: '2mm 3mm' }}>
             <span style={{ fontWeight: 'bold', fontSize: '11pt' }}>REMARK :</span>
+          </div>
+        </div>
           </div>
         </div>
       </div>

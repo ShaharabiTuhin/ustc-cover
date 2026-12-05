@@ -51,6 +51,11 @@ export async function downloadMergedPDF(element, filename, assignmentFile) {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // Revoking the URL immediately can silently cancel the download in Safari,
+  // so release it a few seconds later instead.
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
