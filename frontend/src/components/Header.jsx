@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
+import LogoLockup from './LogoLockup';
 
 const linkCls = ({ isActive }) =>
   `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -14,8 +15,8 @@ export default function Header() {
     <header className="bg-ustc-navy sticky top-0 z-40 shadow-lg shadow-black/20">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2.5">
         <Link to="/" className="flex items-center gap-3">
-          <span className="rounded-md bg-white px-2 py-1">
-            <img src="/ustc-wordmark.png" alt="University of Science and Technology Chittagong" className="h-9 w-auto" />
+          <span className="rounded-md bg-white px-2.5 py-1.5">
+            <LogoLockup />
           </span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 md:flex">

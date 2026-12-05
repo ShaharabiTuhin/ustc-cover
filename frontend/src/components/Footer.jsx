@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
+import LogoLockup from './LogoLockup';
 
 export default function Footer() {
   return (
     <footer className="bg-ustc-navy text-emerald-50/80">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <span className="inline-block rounded-md bg-white px-2 py-1">
-            <img src="/ustc-wordmark.png" alt="USTC" className="h-8 w-auto" />
+          <span className="inline-block rounded-md bg-white px-2.5 py-1.5">
+            <LogoLockup crestClass="h-9" textClass="text-xs" />
           </span>
           <p className="mt-3 text-sm leading-relaxed">
             A cover page generator for the students of the University of Science and Technology Chittagong —
