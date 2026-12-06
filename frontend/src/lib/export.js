@@ -1,9 +1,131 @@
 import html2canvas from 'html2canvas';
+import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { PDFDocument } from 'pdf-lib';
 
+// The on-screen preview sits inside a CSS transform: scale() wrapper that
+// shrinks the A4 sheet to fit the screen — small on phones, near 1 on a PC.
+// Capturing that live element made the download depend on the device:
+// html2canvas garbled the layout under the scaled ancestor on mobile, and
+// its own text metrics drifted lines downward on PC. So the export renders
+// a clone of the sheet at its natural, unscaled A4 size in an off-screen
+// holder, using the browser's own layout engine (html-to-image), which
+// makes the download match the preview exactly on every device. If that
+// path ever yields a blank or crest-less image (some Safari versions drop
+// <img> elements on the first render), it falls back to html2canvas on the
+// same unscaled clone.
+function canvasLooksBlank(canvas) {
+  try {
+    const ctx = canvas.getContext('2d');
+    const step = 24;
+    let nonWhite = 0;
+    let total = 0;
+    for (let y = 0; y < canvas.height; y += step) {
+      const row = ctx.getImageData(0, y, canvas.width, 1).data;
+      for (let x = 0; x < canvas.width; x += step) {
+        const i = x * 4;
+        total += 1;
+        if (row[i] < 245 || row[i + 1] < 245 || row[i + 2] < 245) nonWhite += 1;
+      }
+    }
+    return total === 0 || nonWhite / total < 0.002;
+  } catch {
+    return false;
+  }
+}
+
+// The USTC crest is colourful and sits centred at the top of the sheet, so
+// its area of the canvas must contain saturated pixels; if it doesn't, the
+// images didn't make it into the render.
+function canvasHasCrest(canvas) {
+  try {
+    const ctx = canvas.getContext('2d');
+    const x0 = Math.floor(canvas.width * 0.36);
+    const x1 = Math.floor(canvas.width * 0.64);
+    const y0 = Math.floor(canvas.height * 0.03);
+    const y1 = Math.floor(canvas.height * 0.15);
+    const data = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+    let saturated = 0;
+    for (let i = 0; i < data.length; i += 16) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) > 40) saturated += 1;
+    }
+    return saturated > 30;
+  } catch {
+    return true;
+  }
+}
+
+// Fetch each image in the sheet once and inline it as a data URL, so the
+// export renderer never has to fetch/inline it itself (the step that
+// fails intermittently on mobile browsers).
+const dataUrlCache = new Map();
+async function inlineImages(root) {
+  const imgs = [...root.querySelectorAll('img')];
+  await Promise.all(
+    imgs.map(async (img) => {
+      try {
+        const src = img.getAttribute('src');
+        if (!src || src.startsWith('data:')) return;
+        const url = new URL(src, window.location.href).href;
+        if (!dataUrlCache.has(url)) {
+          const blob = await (await fetch(url)).blob();
+          const durl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          dataUrlCache.set(url, durl);
+        }
+        img.src = dataUrlCache.get(url);
+      } catch {
+        /* keep the original src; the renderers can still try it */
+      }
+    }),
+  );
+  await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : null)));
+}
+
 async function renderCanvas(element) {
-  return html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+  const holder = document.createElement('div');
+  holder.style.cssText =
+    'position:fixed;left:-10000px;top:0;width:794px;height:1123px;overflow:hidden;background:#ffffff;';
+  const clone = element.cloneNode(true);
+  clone.style.margin = '0';
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  try {
+    await document.fonts.ready;
+    await inlineImages(clone);
+    let canvas = null;
+    try {
+      // Warm-up render at low resolution: mobile Safari drops images on
+      // the first foreignObject render but paints them on the second.
+      try {
+        await htmlToImage.toCanvas(clone, { pixelRatio: 1, backgroundColor: '#ffffff' });
+      } catch {
+        /* warm-up is best-effort */
+      }
+      canvas = await htmlToImage.toCanvas(clone, {
+        pixelRatio: 3,
+        backgroundColor: '#ffffff',
+      });
+      if (!canvas || canvas.width === 0 || canvasLooksBlank(canvas) || !canvasHasCrest(canvas)) {
+        canvas = null;
+      }
+    } catch {
+      canvas = null;
+    }
+    if (!canvas) {
+      canvas = await html2canvas(clone, { scale: 3, useCORS: true, backgroundColor: '#ffffff' });
+    }
+    return canvas;
+  } finally {
+    holder.remove();
+  }
 }
 
 function pdfFromCanvas(canvas) {
@@ -40,8 +162,17 @@ export async function downloadMergedPDF(element, filename, assignmentFile) {
   const [coverPage] = await merged.copyPages(coverDoc, [0]);
   merged.addPage(coverPage);
 
+  // Scanner apps (CamScanner etc.) often save PDFs that pdf-lib reports as
+  // encrypted even though they open without a password — ignoreEncryption
+  // lets those through; a file that truly cannot be read gets a clear note.
   const assignmentBytes = await assignmentFile.arrayBuffer();
-  const assignmentDoc = await PDFDocument.load(assignmentBytes);
+  let assignmentDoc;
+  try {
+    assignmentDoc = await PDFDocument.load(assignmentBytes, { ignoreEncryption: true });
+  } catch {
+    throw new Error('This assignment PDF could not be read. Please re-export or re-scan it and try again.');
+  }
+  if (assignmentDoc.getPageCount() === 0) throw new Error('This assignment PDF has no pages');
   const pages = await merged.copyPages(assignmentDoc, assignmentDoc.getPageIndices());
   pages.forEach((p) => merged.addPage(p));
 

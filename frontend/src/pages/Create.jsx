@@ -56,9 +56,9 @@ const blank = {
   teacherName: '', teacherDesignation: '',
   title: '', number: '', topic: '',
   submissionDate: today(),
-  studentName: '', studentId: '', rollNo: '', section: '', batch: '',
+  studentName: '', contactNo: '', rollNo: '', section: '', batch: '',
   experiments: [{ no: '01', name: '', date: today(), page: '' }],
-  members: [{ name: '', id: '', roll: '' }],
+  members: [{ name: '', contact: '', roll: '' }],
 };
 
 function SuggestInput({ label, value, onChange, onPick, items, getLabel, placeholder }) {
@@ -126,6 +126,7 @@ export default function Create() {
   });
   const [busy, setBusy] = useState('');
   const [note, setNote] = useState('');
+  const [attach, setAttach] = useState(null);
   const fileRef = useRef(null);
   const sheetRef = useRef(null);
 
@@ -145,7 +146,7 @@ export default function Create() {
       setData((d) => ({
         ...d,
         studentName: d.studentName || user.name || '',
-        studentId: d.studentId || user.studentId || '',
+        contactNo: d.contactNo || user.contactNo || '',
         rollNo: d.rollNo || user.rollNo || '',
         department: user.department || d.department,
         semester: user.semester || d.semester,
@@ -172,7 +173,7 @@ export default function Create() {
   const deptShort = dept?.short || '';
 
   const filename = () =>
-    `USTC_Cover_${(data.courseCode || data.type).replace(/\s+/g, '')}_${data.studentId || 'student'}.pdf`;
+    `USTC_Cover_${(data.courseCode || data.type).replace(/\s+/g, '')}_${(data.studentName || 'student').trim().replace(/\s+/g, '')}.pdf`;
 
   const countDownload = () => apiPost('/api/covers/download').catch(() => {});
 
@@ -189,6 +190,7 @@ export default function Create() {
         await downloadMergedPDF(el, filename().replace(/\.pdf$/, '_with_assignment.pdf'), file);
         // The uploaded file is never stored anywhere — clear it after use.
         if (fileRef.current) fileRef.current.value = '';
+        setAttach(null);
       }
       countDownload();
       setNote('Download started. Check your downloads folder.');
@@ -236,6 +238,18 @@ export default function Create() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <svg className="mt-0.5 h-5 w-5 shrink-0 text-ustc-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <p>
+          <strong>Concerned about your data?</strong> You don&apos;t need an account — you can use this site
+          completely anonymously, without logging in. Nothing you type is stored anywhere unless you sign in
+          and choose to save it, and your assignment PDF is merged right here in your browser — it is never uploaded.
+        </p>
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2">
@@ -357,8 +371,8 @@ export default function Create() {
               <input className={inputCls} value={data.studentName} onChange={(e) => set('studentName', e.target.value)} />
             </div>
             <div>
-              <label className={labelCls}>ID No</label>
-              <input className={inputCls} value={data.studentId} onChange={(e) => set('studentId', e.target.value)} />
+              <label className={labelCls}>Contact No</label>
+              <input className={inputCls} value={data.contactNo} onChange={(e) => set('contactNo', e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" />
             </div>
             <div>
               <label className={labelCls}>Roll No</label>
@@ -414,15 +428,15 @@ export default function Create() {
                 <p className="text-xs font-bold tracking-wide text-ustc-deep uppercase">Other group members</p>
                 <button
                   className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-ustc-deep hover:bg-emerald-100"
-                  onClick={() => setData((d) => ({ ...d, members: [...d.members, { name: '', id: '', roll: '' }] }))}
+                  onClick={() => setData((d) => ({ ...d, members: [...d.members, { name: '', contact: '', roll: '' }] }))}
                 >
                   + Add member
                 </button>
               </div>
               {data.members.map((m, i) => (
-                <div key={i} className="mb-2 grid grid-cols-[minmax(0,1fr)_84px_56px_22px] gap-1">
+                <div key={i} className="mb-2 grid grid-cols-[minmax(0,1fr)_96px_52px_22px] gap-1">
                   <input className={inputCls} value={m.name} onChange={(e) => setMember(i, 'name', e.target.value)} placeholder="Member name" />
-                  <input className={inputCls} value={m.id} onChange={(e) => setMember(i, 'id', e.target.value)} placeholder="ID" />
+                  <input className={inputCls} value={m.contact} onChange={(e) => setMember(i, 'contact', e.target.value)} placeholder="Contact" inputMode="tel" />
                   <input className={inputCls} value={m.roll} onChange={(e) => setMember(i, 'roll', e.target.value)} placeholder="Roll" />
                   <button className="text-slate-400 hover:text-red-500" onClick={() => setData((d) => ({ ...d, members: d.members.filter((_, j) => j !== i) }))}>
                     ✕
@@ -442,8 +456,59 @@ export default function Create() {
               </button>
             </div>
             <div className="rounded-lg bg-ustc-cream p-3">
-              <label className="mb-1 block text-xs font-semibold text-slate-600">Attach assignment PDF (optional, max 20 MB)</label>
-              <input ref={fileRef} type="file" accept="application/pdf" className="w-full text-sm" />
+              <input
+                ref={fileRef}
+                id="assignment-pdf-input"
+                type="file"
+                accept="application/pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  setAttach(f ? { name: f.name, size: f.size } : null);
+                }}
+              />
+              <div className="flex items-stretch gap-2">
+                <label
+                  htmlFor="assignment-pdf-input"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    fileRef.current?.click();
+                  }}
+                  className="flex flex-1 cursor-pointer items-center gap-3 rounded-lg border-2 border-dashed border-ustc-deep/50 bg-white px-3 py-2.5 transition hover:border-ustc-deep hover:bg-emerald-50"
+                >
+                  <svg className="h-6 w-6 shrink-0 text-ustc-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="M17 8l-5-5-5 5" />
+                    <path d="M12 3v12" />
+                  </svg>
+                  {attach ? (
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-bold text-ustc-deep">{attach.name}</span>
+                      <span className="block text-xs text-slate-500">
+                        {(attach.size / (1024 * 1024)).toFixed(2)} MB · tap to change the file
+                      </span>
+                    </span>
+                  ) : (
+                    <span>
+                      <span className="block text-sm font-bold text-ustc-deep">Tap to attach your assignment PDF</span>
+                      <span className="block text-xs text-slate-500">Optional · PDF only · max 20 MB</span>
+                    </span>
+                  )}
+                </label>
+                {attach && (
+                  <button
+                    type="button"
+                    aria-label="Remove the attached PDF"
+                    onClick={() => {
+                      setAttach(null);
+                      if (fileRef.current) fileRef.current.value = '';
+                    }}
+                    className="shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-500 transition hover:border-red-300 hover:text-red-500"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
               <button disabled={!!busy} onClick={() => runExport('merge')} className="mt-2 w-full rounded-lg border-2 border-ustc-deep px-4 py-2 text-sm font-bold text-ustc-deep transition hover:bg-ustc-deep hover:text-white disabled:opacity-50">
                 {busy === 'merge' ? 'Merging…' : 'Download Cover + Assignment PDF'}
               </button>

@@ -110,7 +110,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
 
   const byRows = [
     { label: 'NAME', value: data.studentName, bold: true },
-    { label: 'ID NO', value: data.studentId },
+    { label: 'CONTACT NO', value: data.contactNo },
     { label: 'ROLL NO', value: data.rollNo, bold: true },
     { label: 'SEMESTER', value: data.semester },
     { label: 'SECTION', value: data.section, bold: true },
@@ -222,11 +222,13 @@ export default function CoverPreview({ data, deptName, deptShort }) {
           </table>
         )}
 
-        {/* Submitted to */}
+        {/* Submitted to — in the Premium design the whole block (heading,
+            box and every line inside it) is centre-aligned, so a long
+            designation wraps centred exactly like the approved sample. */}
         <div style={{ marginTop: '9mm', fontSize: '12.5pt' }}>
-          <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '0 0 3mm' }}>SUBMITTED TO :</p>
+          <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '0 0 3mm', textAlign: premium ? 'center' : 'left' }}>SUBMITTED TO :</p>
           {premium ? (
-            <div style={{ border: '1.5px solid #111', background: '#fff', padding: '4mm 5mm', maxWidth: '122mm', lineHeight: 1.6 }}>
+            <div style={{ border: '1.5px solid #111', background: '#fff', padding: '4mm 5mm', maxWidth: '140mm', margin: '0 auto', textAlign: 'center', lineHeight: 1.6 }}>
               <p style={{ fontWeight: 'bold', margin: 0, fontSize: '13pt' }}>{data.teacherName || ''}</p>
               {data.teacherDesignation && <p style={{ margin: 0 }}>{data.teacherDesignation},</p>}
               <p style={{ margin: 0 }}>{[deptShort, 'USTC'].filter(Boolean).join(', ')}</p>
@@ -252,7 +254,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               {(data.members || []).map((m, i) => (
                 <p key={i} style={{ margin: memberCount > 6 ? '0.5mm 0' : '1mm 0', fontSize: memberCount > 8 ? '11.5pt' : 'inherit' }}>
                   {i + 1}. {m.name}
-                  {m.id ? ` — ID: ${m.id}` : ''}
+                  {m.contact ? ` — Contact: ${m.contact}` : ''}
                   {m.roll ? `, Roll: ${m.roll}` : ''}
                 </p>
               ))}

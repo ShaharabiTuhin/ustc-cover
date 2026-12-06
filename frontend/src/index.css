@@ -73,7 +73,9 @@ body {
 
 .cover-body {
   position: relative;
-  padding: 17mm 16mm 14mm 16mm;
+  /* Extra left padding: covers are stapled on the left, so the pin
+     never covers any text. */
+  padding: 17mm 16mm 14mm 24mm;
   line-height: 1.55;
 }
 
