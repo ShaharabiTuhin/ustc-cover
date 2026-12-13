@@ -144,6 +144,16 @@ export default function Admin() {
     }
   };
 
+  const resetUserPassword = async (u) => {
+    if (!window.confirm(`Reset the password for ${u.name} (${u.email})? A temporary password will be generated.`)) return;
+    try {
+      const r = await apiPost(`/api/admin/users/${u.id}/reset-password`, {});
+      window.prompt(`Temporary password for ${r.email} — copy it and send it to the student. It will not be shown again:`, r.tempPassword);
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
   const keepDuplicateGroup = (groupIdx) => {
     setDupGroups((gs) => gs.filter((_, i) => i !== groupIdx));
   };
@@ -541,6 +551,7 @@ export default function Admin() {
                 <th className="px-4 py-3">Department</th>
                 <th className="px-4 py-3">ID / Roll</th>
                 <th className="px-4 py-3">Role</th>
+                <th className="px-4 py-3">Password</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -565,6 +576,11 @@ export default function Admin() {
                       <option value="student">student</option>
                       <option value="admin">admin</option>
                     </select>
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <button className={ghostCls} onClick={() => resetUserPassword(u)}>
+                      Reset password
+                    </button>
                   </td>
                 </tr>
               ))}
