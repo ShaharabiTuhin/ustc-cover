@@ -1,6 +1,6 @@
 # USTC Cover Page Generator — University of Science and Technology Chittagong
 
-Free cover page generator for students of the **University of Science and Technology Chittagong (USTC)**. Creates assignment, lab report, lab index and group project covers in USTC's real format — with teacher/course auto-suggest, live A4 preview, PDF/JPG download, and cover + assignment PDF merge.
+Free cover page generator for students of the **University of Science and Technology Chittagong (USTC)**. Creates assignment, lab report, lab index, group project and proposal covers in USTC's real format — with teacher/course auto-suggest, live A4 preview, PDF/JPG download, and cover + assignment PDF merge.
 
 🔗 **Live:** https://ustccover.netlify.app · https://ustccover.vercel.app
 🔗 **API:** https://ustc-cover.onrender.com/api/health
@@ -12,7 +12,7 @@ Free cover page generator for students of the **University of Science and Techno
 
 ## Features
 
-- 4 cover types: Assignment, Lab Report, Lab Index, Group Project
+- 5 cover types: Assignment, Lab Report, Lab Index, Group Project, Proposal
 - 2 designs: Premium (matches the approved USTC sample) and Classic
 - Teacher & course auto-suggest from real USTC data (every field is also free text)
 - Download PDF / JPG — identical output on phone and PC
@@ -23,6 +23,11 @@ Free cover page generator for students of the **University of Science and Techno
 - Student requests with pending / reviewing / solved status in the admin panel
 - AI (Gemini): "Teacher not listed?" search on the Create page (verified teachers auto-add; the rest go to admin for verification), admin AI teacher/course refresh, and AI-written notifications — add/update only, nothing is ever deleted
 - Glassmorphism landing page with real campus photos
+- Share-with-class link (course/teacher details only, never personal info), logo watermark on/off, preview zoom, Fill sample / Clear form, FAQ
+- Forgot password: email reset link (Brevo) plus admin manual reset from the Users tab; soft email verification on signup (account works immediately, verified accounts show an "Email verified ✓" badge); university email recommended, not mandatory
+- Login brute-force guard: 10 failed attempts per IP + email in 15 minutes
+- Admin duplicate check: finds similar teachers/courses in a department — keep both, remove one, or remove all
+- Every cover carries a small credit line with the address of the site it was made on
 - Hosted on both Netlify and Vercel — the header shows both addresses
 
 ## Data
@@ -87,6 +92,9 @@ ETE publishes no teacher list and English / Science publish no course list on th
 | `GEMINI_API_KEY` | Google Gemini key for the AI features (optional — AI stays off without it) |
 | `GEMINI_MODEL` | Gemini model (default `gemini-3.5-flash-lite`) |
 | `EXA_API_KEY` | Optional — Exa key (exa.ai) for AI official-site search |
+| `BREVO_API_KEY` | Optional — Brevo key for password-reset email (needs Transactional email = All permission; deactivate Brevo IP blocking, Render IPs change) |
+| `BREVO_SENDER_EMAIL` | Optional — verified Brevo sender email |
+| `SITE_URL` | Optional — site address used in reset links (default https://ustccover.vercel.app) |
 
 **AI key setup:** get a free Gemini key from Google AI Studio and a free Exa key from exa.ai → Render → your backend service → Environment → add `GEMINI_API_KEY` and `EXA_API_KEY` → save (it redeploys). Locally, put them in `backend/.env`. Never put keys in code. (Exa searches only ustc.ac.bd; Gemini extracts the data — Gemini Search grounding is paid-tier only.)
 
@@ -140,6 +148,10 @@ Teachers and courses added from the admin panel or the AI tools are stored in th
 | `POST /ai/find-teacher` | AI teacher search (guest allowed, rate-limited) |
 | `GET/POST/PUT/DELETE /admin/*` | Admin: stats, users, teachers, courses, departments, requests (incl. status), broadcasts |
 | `POST /admin/ai/refresh` · `/admin/ai/notification` | Admin AI data refresh / notification writer |
+| `POST /auth/forgot-password` · `/auth/reset-password` | Password reset by email link (1-hour, single-use token) |
+| `POST /auth/verify-email` · `/auth/resend-verification` | Soft email verification (24-hour link) |
+| `POST /admin/users/:id/reset-password` | Admin sets a temporary password for a student |
+| `POST /admin/duplicates` | Likely duplicate teachers/courses, grouped for admin review |
 
 ## Notes
 

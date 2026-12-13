@@ -60,8 +60,13 @@ const TYPES = [
   { key: 'proposal', label: 'Proposal Cover' },
 ];
 
-const SEMESTERS = [
-  'Spring 2025', 'Fall 2025', 'Spring 2026', 'Fall 2026', 'Spring 2027', 'Fall 2027',
+// Term options are generated around the current year, so the form keeps
+// working in any future year without a code change.
+const TERM_SEMESTERS = Array.from({ length: 8 }, (_, i) => new Date().getFullYear() - 2 + i).flatMap((y) => [
+  `Spring ${y}`,
+  `Fall ${y}`,
+]);
+const YEAR_SEMESTERS = [
   '1st Year 1st Semester', '1st Year 2nd Semester', '2nd Year 1st Semester', '2nd Year 2nd Semester',
   '3rd Year 1st Semester', '3rd Year 2nd Semester', '4th Year 1st Semester', '4th Year 2nd Semester',
 ];
@@ -591,12 +596,12 @@ export default function Create() {
                 <label className={labelCls}>Semester</label>
                 <select className={inputCls} value={data.semester} onChange={(e) => set('semester', e.target.value)}>
                   <optgroup label="Term">
-                    {SEMESTERS.slice(0, 6).map((s) => (
+                    {TERM_SEMESTERS.map((s) => (
                       <option key={s}>{s}</option>
                     ))}
                   </optgroup>
                   <optgroup label="Year – Semester">
-                    {SEMESTERS.slice(6).map((s) => (
+                    {YEAR_SEMESTERS.map((s) => (
                       <option key={s}>{s}</option>
                     ))}
                   </optgroup>

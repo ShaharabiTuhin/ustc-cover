@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import localDepartments from '../data/departments.json';
 import { apiGet, apiPost } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import PasswordInput from '../components/PasswordInput';
 
 const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25';
 const labelCls = 'mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase';
@@ -57,7 +58,7 @@ export default function Register() {
           </div>
           <div>
             <label className={labelCls}>Password (min 6 characters)</label>
-            <input type="password" required minLength={6} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
+            <PasswordInput required minLength={6} className={inputCls} value={form.password} onChange={(e) => set('password', e.target.value)} />
           </div>
           <div>
             <label className={labelCls}>ID No</label>
