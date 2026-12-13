@@ -34,8 +34,8 @@ function AdminOnly({ children }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <div className="flex min-h-screen flex-col">
           <Header />
           <BroadcastBanner />
@@ -86,7 +86,7 @@ export default function App() {
           </div>
           <Footer />
         </div>
-      </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
