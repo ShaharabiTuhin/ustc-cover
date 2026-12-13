@@ -7,12 +7,40 @@ const DOC_TYPES = [
   { type: 'lab-report', title: 'Lab Report Cover', text: 'The familiar USTC lab format: experiment number and name, Submitted To box, Remark box.' },
   { type: 'lab-index', title: 'Lab Index Page', text: 'A full index table of experiments with dates and page numbers, ready for your lab file.' },
   { type: 'group-project', title: 'Group Project Cover', text: 'For team work — project title plus every group member with contact and roll.' },
+  { type: 'proposal', title: 'Proposal Cover', text: 'Project, thesis or research proposal cover with your full team listed by name and student ID.' },
 ];
 
 const STEPS = [
-  { n: '1', title: 'Pick a document type', text: 'Assignment, lab report, lab index or group project — in the Premium sample design or the Classic look.' },
+  { n: '1', title: 'Pick a document type', text: 'Assignment, lab report, lab index, group project or proposal — in the Premium sample design or the Classic look.' },
   { n: '2', title: 'Fill in your details', text: 'Choose your department and the course and teacher lists suggest themselves. Your name, contact and roll stay saved in your profile.' },
   { n: '3', title: 'Download & print', text: 'One click gives you a print-ready A4 PDF or JPG — or merge the cover with your assignment PDF into a single file.' },
+];
+
+const FAQS = [
+  {
+    q: 'Is it really free?',
+    a: 'Yes — completely free for USTC students. Every cover type, both designs, PDF and JPG download, and the assignment-PDF merge cost nothing.',
+  },
+  {
+    q: 'Do I need to create an account?',
+    a: 'No. Guest mode works fully — build and download any cover without signing in. An account only adds saved covers and drafts, history, and auto-filling your own details on every cover.',
+  },
+  {
+    q: 'Can I merge my assignment PDF with the cover?',
+    a: 'Yes. Attach your assignment PDF in the builder and download one combined file with the cover as the first page. The merging happens in your browser — your file is never uploaded or stored.',
+  },
+  {
+    q: "What if my course or teacher isn't listed?",
+    a: "Just type the name manually — every field accepts free text. For a missing teacher you can also use the 'Teacher not listed?' AI search in the builder, or send a request from the Suggestions page and the admin will add it after verifying.",
+  },
+  {
+    q: 'Will the cover print correctly on A4?',
+    a: 'Yes. The cover is generated at exact A4 size with a staple margin on the left. Print at 100% scale (not "fit to page") and it will match the preview exactly.',
+  },
+  {
+    q: 'Where does the teacher/course data come from?',
+    a: "From USTC's official website (ustc.ac.bd). The lists are kept up to date by the admin, with AI verification against the official site when a teacher is searched.",
+  },
 ];
 
 const GALLERY = [
@@ -106,8 +134,8 @@ export default function Landing() {
       <section className="relative overflow-hidden bg-gradient-to-b from-ustc-navy via-[#0a2e21] to-ustc-navy">
         <div className="mx-auto max-w-7xl px-4 py-14">
           <h2 className="font-display text-3xl font-bold text-white">What can you make?</h2>
-          <p className="mt-2 text-emerald-100/75">Four document types, two designs — Premium follows the approved USTC sample format.</p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-2 text-emerald-100/75">Five document types, two designs — Premium follows the approved USTC sample format.</p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {DOC_TYPES.map((d) => (
               <Link
                 key={d.type}
@@ -172,6 +200,23 @@ export default function Landing() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-4 py-14">
+        <h2 className="font-display text-3xl font-bold text-ustc-navy">Frequently asked questions</h2>
+        <p className="mt-2 text-slate-600">Everything students usually ask before their first cover.</p>
+        <div className="mt-8 space-y-3">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-display font-bold text-ustc-navy [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span className="shrink-0 text-ustc-green transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </main>

@@ -33,6 +33,7 @@ export default function Footer() {
             <li><Link className="hover:text-white" to="/create">Create a cover</Link></li>
             <li><Link className="hover:text-white" to="/create?type=lab-report">Lab report cover</Link></li>
             <li><Link className="hover:text-white" to="/create?type=lab-index">Lab index page</Link></li>
+            <li><Link className="hover:text-white" to="/create?type=proposal">Proposal cover</Link></li>
             <li><Link className="hover:text-white" to="/register">Create an account</Link></li>
           </ul>
         </div>
@@ -70,7 +71,8 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} USTC Cover Page. Developed by Gazi Shaharabi Anwar Tuhin.</p>
-          <p className="text-emerald-50/60">This is a student project and is not officially affiliated with USTC.</p>
+          <p className="text-emerald-50/60">Faculty &amp; course data: ustc.ac.bd</p>
+          <p className="text-emerald-50/60">This is a student tool and is not officially affiliated with USTC.</p>
         </div>
       </div>
     </footer>

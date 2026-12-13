@@ -62,15 +62,6 @@ body {
   pointer-events: none;
 }
 
-/* dotted blank line for empty cover fields, as on the approved sample */
-.cover-blank {
-  display: inline-block;
-  width: 55mm;
-  height: 0.85em;
-  border-bottom: 2px dotted #666;
-  vertical-align: baseline;
-}
-
 .cover-body {
   position: relative;
   /* Extra left padding: covers are stapled on the left, so the pin

@@ -24,6 +24,10 @@ export default function Admin() {
   const [deptForm, setDeptForm] = useState({ code: '', name: '', short: '' });
   const [broadcastForm, setBroadcastForm] = useState({ title: '', message: '', type: 'info' });
   const [note, setNote] = useState('');
+  const [aiDept, setAiDept] = useState('CSE');
+  const [aiBusy, setAiBusy] = useState('');
+  const [aiResult, setAiResult] = useState('');
+  const [broadcastAiBusy, setBroadcastAiBusy] = useState(false);
 
   const loadAll = () => {
     apiGet('/api/admin/stats').then(setStats).catch(() => {});
@@ -87,6 +91,50 @@ export default function Admin() {
     }
   };
 
+  const setRequestStatus = async (id, status) => {
+    try {
+      const updated = await apiPut(`/api/admin/requests/${id}`, { status });
+      setRequests((list) => list.map((r) => (r.id === id ? { ...r, status: updated.status || status } : r)));
+      flash(`Request marked ${status}.`);
+    } catch (e) {
+      flash(e.message);
+    }
+  };
+
+  const generateBroadcast = async () => {
+    const noteText = broadcastForm.message.trim() || broadcastForm.title.trim();
+    if (!noteText) {
+      flash('Write a rough note in the message (or title) first, then generate with AI.');
+      return;
+    }
+    setBroadcastAiBusy(true);
+    try {
+      const res = await apiPost('/api/admin/ai/notification', { note: noteText });
+      setBroadcastForm((f) => ({ ...f, title: res.title || f.title, message: res.message || f.message }));
+      flash('AI draft ready — review it, then publish.');
+    } catch (e) {
+      flash(e.message);
+    } finally {
+      setBroadcastAiBusy(false);
+    }
+  };
+
+  const aiRefresh = async (kind) => {
+    setAiBusy(kind);
+    setAiResult('');
+    try {
+      const res = await apiPost('/api/admin/ai/refresh', { department: aiDept, kind });
+      const label = kind === 'teachers' ? 'Teachers' : 'Courses';
+      setAiResult(`${label} (${res.department}): ${res.added} added, ${res.updated} updated, ${res.unchanged} unchanged, ${res.total} total.`);
+      loadAll();
+    } catch (e) {
+      setAiResult(e.message);
+      flash(e.message);
+    } finally {
+      setAiBusy('');
+    }
+  };
+
   const deptOptions = departments.map((d) => (
     <option key={d.code} value={d.code}>
       {d.name}
@@ -113,7 +161,9 @@ export default function Admin() {
         ))}
       </div>
 
-      {tab === 'Overview' && stats && (
+      {tab === 'Overview' && (
+        <>
+        {stats && (
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {[
             ['Registered users', stats.users],
@@ -129,6 +179,27 @@ export default function Admin() {
             </div>
           ))}
         </div>
+        )}
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="font-display text-lg font-bold text-ustc-navy">AI data update</h3>
+          <p className="mt-1 text-xs text-slate-500">
+            Gemini searches the official ustc.ac.bd website and merges what it finds.
+            Add/update only — nothing is ever deleted. Needs GEMINI_API_KEY on the server.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <select className="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-ustc-green focus:ring-2 focus:ring-ustc-green/25" value={aiDept} onChange={(e) => setAiDept(e.target.value)}>
+              {deptOptions}
+            </select>
+            <button className={btnCls} disabled={!!aiBusy} onClick={() => aiRefresh('teachers')}>
+              {aiBusy === 'teachers' ? 'Refreshing…' : 'AI refresh teachers'}
+            </button>
+            <button className={btnCls} disabled={!!aiBusy} onClick={() => aiRefresh('courses')}>
+              {aiBusy === 'courses' ? 'Refreshing…' : 'AI refresh courses'}
+            </button>
+          </div>
+          {aiResult && <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-ustc-deep">{aiResult}</p>}
+        </div>
+        </>
       )}
 
       {tab === 'Teachers' && (
@@ -279,9 +350,19 @@ export default function Admin() {
                 <option value="success">Success (green)</option>
                 <option value="warning">Warning (amber)</option>
               </select>
-              <button className={btnCls} onClick={saveBroadcast}>
-                Publish broadcast
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button className={btnCls} onClick={saveBroadcast}>
+                  Publish broadcast
+                </button>
+                <button
+                  className="rounded-lg border border-ustc-green px-4 py-2 text-sm font-bold text-ustc-deep hover:bg-emerald-50 disabled:opacity-50"
+                  disabled={broadcastAiBusy}
+                  onClick={generateBroadcast}
+                >
+                  {broadcastAiBusy ? 'Generating…' : 'Generate with AI'}
+                </button>
+              </div>
+              <p className="text-xs text-slate-500">Tip: write a rough note in the message, then Generate with AI to polish it before publishing.</p>
             </div>
           </div>
           <ul className="h-fit space-y-3">
@@ -377,9 +458,21 @@ export default function Admin() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-ustc-deep">
-                    {request.type === 'update' ? 'Update request' : 'Suggestion'}
+                    {{
+                      update: 'Update request',
+                      'teacher-add': 'Teacher add request',
+                      'course-add': 'Course add request',
+                    }[request.type] || 'Suggestion'}
                   </span>
-                  <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                      request.status === 'solved'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : request.status === 'reviewing'
+                          ? 'bg-sky-100 text-sky-800'
+                          : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
                     {request.status}
                   </span>
                 </div>
@@ -392,6 +485,23 @@ export default function Admin() {
               <p className="mt-3 text-xs text-slate-500">
                 Submitted by <span className="font-semibold text-slate-700">{request.userName}</span> ({request.userEmail})
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {request.status === 'pending' && (
+                  <button className={ghostCls} onClick={() => setRequestStatus(request.id, 'reviewing')}>
+                    Mark reviewing
+                  </button>
+                )}
+                {(request.status === 'pending' || request.status === 'reviewing') && (
+                  <button className={ghostCls} onClick={() => setRequestStatus(request.id, 'solved')}>
+                    Mark solved
+                  </button>
+                )}
+                {request.status === 'solved' && (
+                  <button className={ghostCls} onClick={() => setRequestStatus(request.id, 'pending')}>
+                    Reopen
+                  </button>
+                )}
+              </div>
             </li>
           ))}
           {requests.length === 0 && (

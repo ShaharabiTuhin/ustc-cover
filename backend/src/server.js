@@ -2,8 +2,10 @@
 // Express + MongoDB (Mongoose). All user data lives in MongoDB Atlas, so
 // redeploying or restarting this server (e.g. on Render) never wipes users,
 // saved covers or requests — unlike the old data/db.json file store.
-// Seed data (teachers / courses / departments) still lives in data/*.json and
-// is imported into MongoDB automatically on the first run only.
+// Seed data (teachers / courses / departments) still lives in data/*.json.
+// Teachers/courses are add-only synced on every boot (new JSON entries are
+// inserted; existing rows are never deleted or overwritten, so admin/AI
+// additions survive). Departments seed only when the collection is empty.
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
@@ -111,21 +113,45 @@ const out = (doc) => {
   return { id: _id, ...rest };
 };
 
-// ---------- seed (first run only) ----------
-async function seedIfEmpty() {
-  if ((await Teacher.countDocuments()) === 0) {
-    await Teacher.insertMany(readJson('teachers.json'));
-    console.log('Seeded teachers from data/teachers.json');
+// ---------- seed (add-only sync on every boot) ----------
+// New JSON entries are inserted; existing rows are never deleted or
+// overwritten, so teachers/courses added by the admin panel or the AI
+// tools survive restarts and redeploys.
+async function seedSync() {
+  const existingTeachers = await Teacher.find().lean();
+  const teacherKeys = new Set(
+    existingTeachers.map((t) => `${t.department}|${String(t.name).trim().toLowerCase()}`),
+  );
+  const newTeachers = readJson('teachers.json').filter(
+    (t) => !teacherKeys.has(`${t.department}|${String(t.name).trim().toLowerCase()}`),
+  );
+  if (newTeachers.length) {
+    await Teacher.insertMany(newTeachers);
+    console.log(`Seed sync: added ${newTeachers.length} new teacher(s) from data/teachers.json`);
+  } else {
+    console.log('Seed sync: teachers already up to date');
   }
-  if ((await Course.countDocuments()) === 0) {
-    const byDept = readJson('courses.json');
-    const rows = [];
-    for (const [department, list] of Object.entries(byDept)) {
-      for (const c of list) rows.push({ department, code: c.code, title: c.title });
+
+  const existingCourses = await Course.find().lean();
+  const courseKeys = new Set(
+    existingCourses.map((c) => `${c.department}|${String(c.code).trim().toUpperCase()}`),
+  );
+  const byDept = readJson('courses.json');
+  const newCourses = [];
+  for (const [department, list] of Object.entries(byDept)) {
+    for (const c of list) {
+      if (!courseKeys.has(`${department}|${String(c.code).trim().toUpperCase()}`)) {
+        newCourses.push({ department, code: c.code, title: c.title });
+      }
     }
-    await Course.insertMany(rows);
-    console.log('Seeded courses from data/courses.json');
   }
+  if (newCourses.length) {
+    await Course.insertMany(newCourses);
+    console.log(`Seed sync: added ${newCourses.length} new course(s) from data/courses.json`);
+  } else {
+    console.log('Seed sync: courses already up to date');
+  }
+
   if ((await Department.countDocuments()) === 0) {
     await Department.insertMany(readJson('departments.json'));
     console.log('Seeded departments from data/departments.json');
@@ -170,6 +196,124 @@ const clean = (v) => (typeof v === 'string' ? v.trim() : '');
 // Wrap async handlers so a database error becomes a clean 500, not a hang.
 const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
+// ---------- Gemini AI helpers ----------
+// The key is read ONLY from the server environment (Render env vars, or
+// backend/.env locally) — never hard-code it here.
+const UNIV_NAME = 'University of Science and Technology Chittagong (USTC)';
+const UNIV_DOMAIN = 'ustc.ac.bd';
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+
+async function geminiGenerate(prompt, { search = false } = {}) {
+  if (!GEMINI_API_KEY) {
+    const err = new Error('AI is not configured yet. Admin: set GEMINI_API_KEY in the server environment.');
+    err.status = 503;
+    throw err;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const body = { contents: [{ parts: [{ text: prompt }] }] };
+    if (search) body.tools = [{ google_search: {} }];
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      },
+    );
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const err = new Error(data?.error?.message || `Gemini request failed (${resp.status})`);
+      err.status = 502;
+      throw err;
+    }
+    const candidate = data?.candidates?.[0] || {};
+    const text = (candidate.content?.parts || []).map((part) => part.text || '').join('');
+    const sources = (candidate.groundingMetadata?.groundingChunks || [])
+      .map((chunk) => chunk.web?.uri)
+      .filter(Boolean);
+    return { text, sources };
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      const timeout = new Error('AI search timed out. Please try again.');
+      timeout.status = 502;
+      throw timeout;
+    }
+    if (!err.status) err.status = 502;
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Extract the first JSON object/array from an LLM reply (it may be wrapped
+// in markdown fences or extra prose). Returns null when nothing parses.
+function parseJsonLoose(text) {
+  if (!text) return null;
+  const trimmed = String(text).trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch { /* fall through to block extraction */ }
+  for (const [open, close] of [['{', '}'], ['[', ']']]) {
+    const start = trimmed.indexOf(open);
+    const end = trimmed.lastIndexOf(close);
+    if (start !== -1 && end > start) {
+      try {
+        return JSON.parse(trimmed.slice(start, end + 1));
+      } catch { /* try the other bracket type */ }
+    }
+  }
+  return null;
+}
+
+const aiError = (res, err) => res.status(err.status || 502).json({ message: err.message || 'AI request failed' });
+
+const isOfficialUrl = (url) => {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return host === UNIV_DOMAIN || host.endsWith(`.${UNIV_DOMAIN}`);
+  } catch {
+    return false;
+  }
+};
+
+// Optional auth: a valid Bearer token identifies the user; anything else
+// is treated as a guest (used by the public AI teacher search).
+async function optionalUser(req) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  if (!token) return null;
+  try {
+    const payload = jwt.verify(token, JWT_SECRET);
+    if (payload.role === 'admin') {
+      return { id: 'admin', name: 'USTC Cover Admin', email: payload.email || '' };
+    }
+    const user = await User.findById(payload.id).lean();
+    return user ? { id: user._id, name: user.name, email: user.email } : null;
+  } catch {
+    return null;
+  }
+}
+
+// Simple in-memory rate limit for the public AI search: 10/hour/IP.
+const aiRateLimit = new Map();
+function aiRateLimited(req) {
+  const ip = String(req.headers['x-forwarded-for'] || req.ip || 'unknown').split(',')[0].trim();
+  const now = Date.now();
+  const windowStart = now - 60 * 60 * 1000;
+  const hits = (aiRateLimit.get(ip) || []).filter((t) => t > windowStart);
+  if (hits.length >= 10) {
+    aiRateLimit.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  aiRateLimit.set(ip, hits);
+  return false;
+}
+
 // ---------- health ----------
 app.get('/api/health', h(async (req, res) => {
   const [teachers, courses] = await Promise.all([Teacher.countDocuments(), Course.countDocuments()]);
@@ -203,7 +347,7 @@ app.get('/api/courses', h(async (req, res) => {
 }));
 
 app.get('/api/broadcasts/active', h(async (req, res) => {
-  res.json(out(await Broadcast.find({ isActive: true }).lean()));
+  res.json(out(await Broadcast.find({ isActive: true }).sort({ createdAt: -1 }).lean()));
 }));
 
 app.get('/api/stats', h(async (req, res) => {
@@ -212,6 +356,84 @@ app.get('/api/stats', h(async (req, res) => {
     Cover.countDocuments(), User.countDocuments(), Meta.findOne({ key: 'downloads' }).lean(),
   ]);
   res.json({ teachers, courses, departments, covers, downloads: meta?.value || 0, users });
+}));
+
+
+// ---------- AI teacher search (public, guest allowed) ----------
+// Nothing is ever deleted here: a teacher is auto-added only when Gemini
+// verifies them on the official ustc.ac.bd website with high confidence;
+// anything less becomes a request for the admin to verify manually.
+app.post('/api/ai/find-teacher', h(async (req, res) => {
+  const name = clean(req.body.name);
+  const department = clean(req.body.department);
+  if (name.length < 3) return res.status(400).json({ message: 'Please enter the teacher name (at least 3 characters)' });
+  if (!department) return res.status(400).json({ message: 'Please choose a department first' });
+  if (aiRateLimited(req)) {
+    return res.status(429).json({ message: 'Too many AI searches from this connection. Please wait a while, or send a manual request instead.' });
+  }
+  const user = await optionalUser(req);
+
+  const deptTeachers = await Teacher.find({ department }).lean();
+  const existing = deptTeachers.find(
+    (t) => String(t.name).trim().toLowerCase() === name.toLowerCase(),
+  );
+  if (existing) return res.json({ status: 'exists', teacher: out(existing) });
+
+  let result;
+  try {
+    result = await geminiGenerate(
+      `Search the official website of ${UNIV_NAME} (${UNIV_DOMAIN}) for a teacher named "${name}" in the ${department} department. ` +
+      'Reply with ONLY a JSON object: {"found":true,"name":"...","designation":"...","email":"...","sourceUrl":"...","confidence":"high|medium|low"}. ' +
+      'If you cannot verify this teacher on the official website, reply {"found":false}.',
+      { search: true },
+    );
+  } catch (err) {
+    return aiError(res, err);
+  }
+
+  const parsed = parseJsonLoose(result.text);
+  if (parsed?.found) {
+    const foundName = clean(parsed.name) || name;
+    const designation = clean(parsed.designation);
+    const email = clean(parsed.email);
+    const sourceUrl = clean(parsed.sourceUrl);
+    const confidence = clean(parsed.confidence).toLowerCase();
+    const official = isOfficialUrl(sourceUrl) || result.sources.some(isOfficialUrl);
+
+    if (confidence === 'high' && official) {
+      const doc = { name: foundName, designation, department };
+      if (email) doc.email = email;
+      const teacher = await Teacher.create(doc);
+      return res.json({ status: 'added', teacher: out(teacher.toObject()), sourceUrl });
+    }
+
+    await Request.create({
+      userId: user?.id || 'guest',
+      userName: user?.name || 'Guest (AI search)',
+      userEmail: user?.email || '',
+      type: 'teacher-add',
+      title: `Add teacher: ${name} (${department})`,
+      details: [
+        'AI search found a possible match that could not be fully verified.',
+        `AI-found name: ${foundName}`,
+        `Designation: ${designation || '(unknown)'}`,
+        `Email: ${email || '(unknown)'}`,
+        `Source: ${sourceUrl || '(none)'}`,
+        `Confidence: ${confidence || '(unknown)'}`,
+        'Needs admin verification before adding.',
+      ].join('\n'),
+      status: 'pending',
+    });
+    return res.json({
+      status: 'pending-verification',
+      message: 'We found a possible match but it needs admin verification first. Your request has been sent.',
+    });
+  }
+
+  return res.json({
+    status: 'not-found',
+    message: 'AI could not verify this teacher on the official website. You can send a manual request instead.',
+  });
 }));
 
 // ---------- auth ----------
@@ -309,7 +531,7 @@ app.post('/api/requests', auth, h(async (req, res) => {
   const type = clean(req.body.type);
   const title = clean(req.body.title);
   const details = clean(req.body.details);
-  if (!['suggestion', 'update'].includes(type)) return res.status(400).json({ message: 'Choose a suggestion or update request' });
+  if (!['suggestion', 'update', 'teacher-add', 'course-add'].includes(type)) return res.status(400).json({ message: 'Choose a suggestion, update, teacher-add or course-add request' });
   if (!title) return res.status(400).json({ message: 'A request title is required' });
   if (title.length > 120) return res.status(400).json({ message: 'Request title must be 120 characters or fewer' });
   if (!details) return res.status(400).json({ message: 'Request details are required' });
@@ -334,6 +556,130 @@ app.get('/api/admin/stats', auth, adminOnly, h(async (req, res) => {
 
 app.get('/api/admin/requests', auth, adminOnly, h(async (req, res) => {
   res.json(out(await Request.find().sort({ createdAt: -1 }).lean()));
+}));
+
+app.put('/api/admin/requests/:id', auth, adminOnly, h(async (req, res) => {
+  const status = clean(req.body.status);
+  if (!['pending', 'reviewing', 'solved'].includes(status)) {
+    return res.status(400).json({ message: 'Status must be pending, reviewing or solved' });
+  }
+  const request = await Request.findById(req.params.id);
+  if (!request) return res.status(404).json({ message: 'Request not found' });
+  request.status = status;
+  await request.save();
+  return res.json(out(request.toObject()));
+}));
+
+
+// ---------- admin AI tools ----------
+// Refresh merges add/update ONLY — existing rows are never deleted.
+app.post('/api/admin/ai/refresh', auth, adminOnly, h(async (req, res) => {
+  const department = clean(req.body.department);
+  const kind = clean(req.body.kind);
+  if (!department) return res.status(400).json({ message: 'Department is required' });
+  if (!['teachers', 'courses'].includes(kind)) return res.status(400).json({ message: 'Kind must be teachers or courses' });
+
+  const deptDoc = await Department.findOne({ code: department }).lean();
+  const deptName = deptDoc?.name || department;
+
+  const prompt = kind === 'teachers'
+    ? `Search ${UNIV_DOMAIN} for the current faculty/teacher list of the ${deptName} department at ${UNIV_NAME}. ` +
+      'Reply with ONLY a JSON array [{"name":"...","designation":"...","email":""}] including every teacher you can verify from the official website.'
+    : `Search ${UNIV_DOMAIN} for the course list / curriculum of the ${deptName} department at ${UNIV_NAME}. ` +
+      'Reply with ONLY a JSON array [{"code":"...","title":"..."}] including every course you can verify from the official website.';
+
+  let result;
+  try {
+    result = await geminiGenerate(prompt, { search: true });
+  } catch (err) {
+    return aiError(res, err);
+  }
+  const parsed = parseJsonLoose(result.text);
+  if (!Array.isArray(parsed)) {
+    return res.status(502).json({ message: 'AI returned an unreadable list. Please try again.' });
+  }
+  const entries = parsed.slice(0, 300);
+
+  let added = 0;
+  let updated = 0;
+  let unchanged = 0;
+
+  if (kind === 'teachers') {
+    const existing = await Teacher.find({ department }).lean();
+    const byName = new Map(existing.map((t) => [String(t.name).trim().toLowerCase(), t]));
+    for (const entry of entries) {
+      const name = clean(entry?.name);
+      if (!name) continue;
+      const designation = clean(entry?.designation);
+      const email = clean(entry?.email);
+      const match = byName.get(name.toLowerCase());
+      if (!match) {
+        const doc = { name, designation, department };
+        if (email) doc.email = email;
+        const created = await Teacher.create(doc);
+        byName.set(name.toLowerCase(), created.toObject());
+        added += 1;
+      } else {
+        const changes = {};
+        if (designation && designation !== (match.designation || '')) changes.designation = designation;
+        if (email && email !== (match.email || '')) changes.email = email;
+        if (Object.keys(changes).length) {
+          await Teacher.updateOne({ _id: match._id }, { $set: changes });
+          Object.assign(match, changes);
+          updated += 1;
+        } else {
+          unchanged += 1;
+        }
+      }
+    }
+    const total = await Teacher.countDocuments({ department });
+    return res.json({ kind, department, added, updated, unchanged, total });
+  }
+
+  const existing = await Course.find({ department }).lean();
+  const byCode = new Map(existing.map((c) => [String(c.code).trim().toUpperCase(), c]));
+  for (const entry of entries) {
+    const code = clean(entry?.code);
+    const title = clean(entry?.title);
+    if (!code || !title) continue;
+    const match = byCode.get(code.toUpperCase());
+    if (!match) {
+      const created = await Course.create({ code, title, department });
+      byCode.set(code.toUpperCase(), created.toObject());
+      added += 1;
+    } else if (title !== match.title) {
+      await Course.updateOne({ _id: match._id }, { $set: { title } });
+      match.title = title;
+      updated += 1;
+    } else {
+      unchanged += 1;
+    }
+  }
+  const total = await Course.countDocuments({ department });
+  return res.json({ kind, department, added, updated, unchanged, total });
+}));
+
+app.post('/api/admin/ai/notification', auth, adminOnly, h(async (req, res) => {
+  const note = clean(req.body.note);
+  if (!note) return res.status(400).json({ message: 'Write a rough note first, then generate.' });
+  let result;
+  try {
+    result = await geminiGenerate(
+      'Write a short friendly announcement for students using the USTC cover page generator website, ' +
+      `based on this note: "${note}". ` +
+      'Reply with ONLY a JSON object {"title":"...","message":"..."} — title max 8 words, message max 40 words, plain English.',
+      { search: false },
+    );
+  } catch (err) {
+    return aiError(res, err);
+  }
+  const parsed = parseJsonLoose(result.text);
+  const title = clean(parsed?.title);
+  const message = clean(parsed?.message);
+  if (!title || !message) {
+    return res.status(502).json({ message: 'AI returned an unreadable announcement. Please try again.' });
+  }
+  return res.json({ title, message });
 }));
 
 app.post('/api/admin/teachers', auth, adminOnly, h(async (req, res) => {
@@ -460,7 +806,7 @@ async function start() {
   }
   await mongoose.connect(MONGODB_URI);
   console.log('Connected to MongoDB');
-  await seedIfEmpty();
+  await seedSync();
   app.listen(PORT, () => {
     console.log(`USTC Cover Page backend running at http://localhost:${PORT}`);
     if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {

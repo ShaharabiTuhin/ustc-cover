@@ -1,10 +1,10 @@
 // Renders the A4 cover sheet exactly as it will be exported.
 // "premium" follows the approved USTC sample design: Times New Roman, large
 // centred crest, centred Title Case university name with a green rule under
-// the header, LEFT-aligned letter-spaced document title (no underline),
+// the header, CENTRE-aligned letter-spaced document title (no underline),
 // two-column label : value rows, green Experiment Name / Assignment Title,
 // Submitted To in a plain black-bordered box, small faint watermark crest,
-// dotted blanks for empty fields, Date of Submission bottom-left and a
+// empty fields left completely blank, Date of Submission bottom-left and a
 // black-bordered Remark box bottom-right, all inside a green double frame.
 // "classic" is a plainer single-frame navy variant.
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -21,6 +21,9 @@ const TITLES = {
   'lab-report': (d) => `LAB REPORT${d.number ? ` – ${d.number}` : ''}`,
   'lab-index': () => 'LAB INDEX',
   'group-project': () => 'GROUP PROJECT REPORT',
+  // The student-chosen document heading ("Project Proposal", "Thesis
+  // Proposal", …) becomes the centred title, upper-cased like the others.
+  proposal: (d) => (d.heading || '').toUpperCase(),
 };
 
 const GREEN = '#00703c';
@@ -30,28 +33,28 @@ function Line({ label, value }) {
   return (
     <p style={{ margin: '2.5mm 0' }}>
       <span style={{ fontWeight: 'bold', letterSpacing: '0.4px' }}>{label} :</span>{' '}
-      <span>{value || ''}</span>
+      <span style={{ textDecoration: 'none', color: 'inherit' }}>{value || ''}</span>
     </p>
   );
 }
 
 // Premium sample row: fixed-width label column, colon in its own column,
-// value after it. Empty values render as a dotted blank line, as printed
-// on the approved sample (ID NO / SEMESTER).
+// value after it. Empty values stay completely blank — no placeholder
+// words, dotted lines or dash substitutes on the printed cover.
 function Row({ label, value, bold = false, green = false }) {
   const empty = value === undefined || value === null || String(value).trim() === '';
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', margin: '3mm 0' }}>
       <span style={{ width: '50mm', flexShrink: 0, fontWeight: 'bold', letterSpacing: '0.6px' }}>{label}</span>
       <span style={{ width: '6mm', flexShrink: 0, fontWeight: 'bold' }}>:</span>
-      <span style={{ fontWeight: bold ? 'bold' : 'normal', color: green ? GREEN : 'inherit' }}>
-        {empty ? <span className="cover-blank" /> : value}
+      <span style={{ fontWeight: bold ? 'bold' : 'normal', color: green ? GREEN : 'inherit', textDecoration: 'none' }}>
+        {empty ? '' : <span style={{ textDecoration: 'none', color: 'inherit' }}>{value}</span>}
       </span>
     </div>
   );
 }
 
-export default function CoverPreview({ data, deptName, deptShort }) {
+export default function CoverPreview({ data, deptName, deptShort, showWatermark = true }) {
   // --- Fit-to-one-page -------------------------------------------------------
   // The sheet is exactly A4. When the content is tall (many lab-index rows or
   // many group members), it used to grow past A4 and the exported PDF then
@@ -72,15 +75,25 @@ export default function CoverPreview({ data, deptName, deptShort }) {
   });
 
   const premium = data.design !== 'classic';
+  const isProposal = data.type === 'proposal';
   const title = (TITLES[data.type] || TITLES.assignment)(data);
   const teacherLine = [data.teacherDesignation, deptShort, 'USTC'].filter(Boolean).join(', ');
   const deptFull = deptName ? `Department of ${deptName}` : '';
   const deptOf = deptName ? `Dept. of ${deptName}` : '';
 
-  // Field rows for the course block, shared by both designs.
+  // Field rows for the course block, shared by both designs. On a proposal
+  // cover the course is optional, so its rows appear only when filled in,
+  // and the department is printed as its own line further down instead.
   const courseRows = [
-    { label: 'COURSE CODE', value: data.courseCode, bold: true },
-    { label: 'COURSE TITLE', value: data.courseTitle, bold: true },
+    ...(isProposal
+      ? [
+          ...(data.courseCode ? [{ label: 'COURSE CODE', value: data.courseCode, bold: true }] : []),
+          ...(data.courseTitle ? [{ label: 'COURSE TITLE', value: data.courseTitle, bold: true }] : []),
+        ]
+      : [
+          { label: 'COURSE CODE', value: data.courseCode, bold: true },
+          { label: 'COURSE TITLE', value: data.courseTitle, bold: true },
+        ]),
     ...(data.type === 'lab-report'
       ? [
           { label: 'EXPERIMENT NO', value: data.number, bold: true },
@@ -95,10 +108,10 @@ export default function CoverPreview({ data, deptName, deptShort }) {
       : []),
     ...(data.type === 'group-project' ? [{ label: 'PROJECT TITLE', value: data.title, bold: true, green: true }] : []),
     ...(data.type === 'lab-index' ? [{ label: 'TOPIC', value: data.title }] : []),
-    ...(data.topic && data.type !== 'lab-index' && data.type !== 'group-project'
+    ...(data.topic && data.type !== 'lab-index' && data.type !== 'group-project' && !isProposal
       ? [{ label: 'TOPIC', value: data.topic }]
       : []),
-    { label: 'DEPARTMENT', value: deptFull },
+    ...(deptFull && !isProposal ? [{ label: 'DEPARTMENT', value: deptFull }] : []),
   ];
 
   // Density tiers for long lab-index tables: tighter cells mean the fit-to-page
@@ -114,7 +127,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
     { label: 'ROLL NO', value: data.rollNo, bold: true },
     { label: 'SEMESTER', value: data.semester },
     { label: 'SECTION', value: data.section, bold: true },
-    { label: 'DEPARTMENT', value: deptOf },
+    ...(deptOf ? [{ label: 'DEPARTMENT', value: deptOf }] : []),
   ];
 
   return (
@@ -123,7 +136,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
         <>
           <div className="cover-frame-outer" />
           <div className="cover-frame-inner" />
-          <img className="cover-watermark" src="/ustc-logo.png" alt="" />
+          {showWatermark && <img className="cover-watermark" src="/ustc-logo.png" alt="" />}
         </>
       ) : (
         <div className="cover-frame-single" />
@@ -164,7 +177,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
 
         {/* Document title */}
         {premium ? (
-          <h2 style={{ textAlign: 'left', fontSize: '19pt', fontWeight: 'bold', margin: '8mm 0 6mm', letterSpacing: '1.5px' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '19pt', fontWeight: 'bold', margin: '8mm 0 6mm', letterSpacing: '1.5px' }}>
             {title}
           </h2>
         ) : (
@@ -180,6 +193,13 @@ export default function CoverPreview({ data, deptName, deptShort }) {
           >
             {title}
           </h2>
+        )}
+
+        {/* Proposal title — centred and bold under the document heading */}
+        {isProposal && data.proposalTitle && (
+          <p style={{ textAlign: 'center', fontWeight: 'bold', fontSize: '14.5pt', lineHeight: 1.4, margin: '0 6mm 6mm' }}>
+            {data.proposalTitle}
+          </p>
         )}
 
         {/* Course block */}
@@ -213,13 +233,29 @@ export default function CoverPreview({ data, deptName, deptShort }) {
               ))}
               {(data.experiments || []).length === 0 && (
                 <tr>
-                  <td colSpan={5} style={{ border: '1px solid #333', padding: cellPad, color: '#777' }}>
-                    Add experiments from the form…
-                  </td>
+                  <td colSpan={5} style={{ border: '1px solid #333', padding: cellPad }} />
                 </tr>
               )}
             </tbody>
           </table>
+        )}
+
+        {/* Proposal team — SUBMITTED BY list, one "Name — ID" line each.
+            Fully blank rows are skipped; blank values stay blank. */}
+        {isProposal && (
+          <div style={{ marginTop: '8mm', fontSize: '12.5pt', lineHeight: premium ? 1.55 : 1.9 }}>
+            <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '0 0 2mm', textAlign: premium ? 'left' : 'center' }}>
+              SUBMITTED BY :
+            </p>
+            {(data.team || [])
+              .filter((m) => (m.name && m.name.trim()) || (m.id && m.id.trim()))
+              .map((m, i) => (
+                <p key={i} style={{ margin: '1.5mm 0', textAlign: premium ? 'left' : 'center' }}>
+                  <span style={{ fontWeight: 'bold' }}>{m.name}</span>
+                  {m.id ? ` — ${m.id}` : ''}
+                </p>
+              ))}
+          </div>
         )}
 
         {/* Submitted to — in the Premium design the whole block (heading,
@@ -241,8 +277,15 @@ export default function CoverPreview({ data, deptName, deptShort }) {
           )}
         </div>
 
+        {/* Proposal department line, centred under the Submitted To block */}
+        {isProposal && deptFull && (
+          <p style={{ textAlign: 'center', fontSize: '12.5pt', margin: '6mm 0 0' }}>{deptFull}</p>
+        )}
+
         {/* Submitted by — exactly the sample's fields: NAME, ID NO, ROLL NO,
-            SEMESTER, SECTION, DEPARTMENT (no BATCH on the printed cover). */}
+            SEMESTER, SECTION, DEPARTMENT (no BATCH on the printed cover).
+            Proposal covers list the team above instead. */}
+        {!isProposal && (
         <div style={{ marginTop: '8mm', fontSize: '12.5pt', lineHeight: premium ? 1.55 : 1.9 }}>
           <p style={{ fontWeight: 'bold', textDecoration: 'underline', margin: '0 0 2mm' }}>SUBMITTED BY :</p>
           {byRows.map((r) =>
@@ -250,19 +293,39 @@ export default function CoverPreview({ data, deptName, deptShort }) {
           )}
           {data.type === 'group-project' && (data.members || []).length > 0 && (
             <div style={{ marginTop: '3mm' }}>
-              <p style={{ fontWeight: 'bold', margin: '0 0 1mm' }}>GROUP MEMBERS :</p>
-              {(data.members || []).map((m, i) => (
-                <p key={i} style={{ margin: memberCount > 6 ? '0.5mm 0' : '1mm 0', fontSize: memberCount > 8 ? '11.5pt' : 'inherit' }}>
-                  {i + 1}. {m.name}
-                  {m.contact ? ` — Contact: ${m.contact}` : ''}
-                  {m.roll ? `, Roll: ${m.roll}` : ''}
-                </p>
-              ))}
+              <p style={{ fontWeight: 'bold', margin: '0 0 2mm' }}>GROUP MEMBERS :</p>
+              {/* Two-column member cards. Flex wrap (not CSS grid) so the
+                  html2canvas export fallback lays them out identically. */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3mm' }}>
+                {(data.members || []).map((m, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      width: memberCount === 1 ? '100%' : 'calc(50% - 1.5mm)',
+                      boxSizing: 'border-box',
+                      border: '1px solid #cbd5e1',
+                      borderTop: `3px solid ${GREEN}`,
+                      background: '#fff',
+                      padding: memberCount > 6 ? '2mm' : '3mm',
+                      textAlign: 'left',
+                      fontSize: memberCount > 6 ? '11pt' : '12pt',
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    <p style={{ fontWeight: 'bold', margin: 0 }}>{m.name}</p>
+                    {m.contact && <p style={{ margin: '1mm 0 0' }}>Contact: {m.contact}</p>}
+                    {m.roll && <p style={{ margin: '1mm 0 0' }}>Roll: {m.roll}</p>}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
+        )}
 
-        {/* Bottom row: date + remark */}
+        {/* Bottom row: date + remark. On a proposal cover the row appears
+            only when a submission date is set. */}
+        {(!isProposal || data.submissionDate) && (
         <div
           style={{
             display: 'flex',
@@ -279,6 +342,7 @@ export default function CoverPreview({ data, deptName, deptShort }) {
             <span style={{ fontWeight: 'bold', fontSize: '11pt' }}>REMARK :</span>
           </div>
         </div>
+        )}
           </div>
         </div>
       </div>

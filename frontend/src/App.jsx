@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import BroadcastBanner from './components/BroadcastBanner';
 import Landing from './pages/Landing';
 import Create from './pages/Create';
+import ErrorBoundary from './components/ErrorBoundary';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
@@ -37,7 +38,7 @@ export default function App() {
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<Landing />} />
-              <Route path="/create" element={<Create />} />
+              <Route path="/create" element={<ErrorBoundary><Create /></ErrorBoundary>} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route
