@@ -202,9 +202,9 @@ const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(
 const UNIV_NAME = 'University of Science and Technology Chittagong (USTC)';
 const UNIV_DOMAIN = 'ustc.ac.bd';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
-async function geminiGenerate(prompt, { search = false } = {}) {
+async function geminiGenerate(prompt) {
   if (!GEMINI_API_KEY) {
     const err = new Error('AI is not configured yet. Admin: set GEMINI_API_KEY in the server environment.');
     err.status = 503;
@@ -214,7 +214,6 @@ async function geminiGenerate(prompt, { search = false } = {}) {
   const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const body = { contents: [{ parts: [{ text: prompt }] }] };
-    if (search) body.tools = [{ google_search: {} }];
     const resp = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
       {
@@ -232,10 +231,7 @@ async function geminiGenerate(prompt, { search = false } = {}) {
     }
     const candidate = data?.candidates?.[0] || {};
     const text = (candidate.content?.parts || []).map((part) => part.text || '').join('');
-    const sources = (candidate.groundingMetadata?.groundingChunks || [])
-      .map((chunk) => chunk.web?.uri)
-      .filter(Boolean);
-    return { text, sources };
+    return { text, sources: [] };
   } catch (err) {
     if (err.name === 'AbortError') {
       const timeout = new Error('AI search timed out. Please try again.');
@@ -279,6 +275,60 @@ const isOfficialUrl = (url) => {
     return false;
   }
 };
+
+// ---------- Exa web search (official site only) ----------
+// Gemini's Google Search grounding is paid-tier only, so searching is done
+// with Exa (free tier) restricted to the university domain, and Gemini only
+// extracts structured data from the pages Exa returns.
+const EXA_API_KEY = process.env.EXA_API_KEY || '';
+
+async function exaSearchOfficial(query, numResults = 5) {
+  if (!EXA_API_KEY) {
+    const err = new Error('AI search is not configured yet. Admin: set EXA_API_KEY in the server environment.');
+    err.status = 503;
+    throw err;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const resp = await fetch('https://api.exa.ai/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': EXA_API_KEY },
+      body: JSON.stringify({
+        query,
+        numResults,
+        includeDomains: [UNIV_DOMAIN],
+        contents: { text: { maxCharacters: 8000 } },
+      }),
+      signal: controller.signal,
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const err = new Error(`AI search service error (${resp.status}). Please try again later.`);
+      err.status = 502;
+      throw err;
+    }
+    return (data.results || [])
+      .filter((r) => r && r.url && isOfficialUrl(r.url))
+      .map((r) => ({ title: String(r.title || '').trim(), url: r.url, text: String(r.text || '').slice(0, 8000) }));
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      const timeout = new Error('AI search timed out. Please try again.');
+      timeout.status = 502;
+      throw timeout;
+    }
+    if (!err.status) err.status = 502;
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function formatSources(results) {
+  return results
+    .map((r, i) => `[${i + 1}] ${r.title}\nURL: ${r.url}\n${r.text}`)
+    .join('\n\n---\n\n');
+}
 
 // Optional auth: a valid Bearer token identifies the user; anything else
 // is treated as a guest (used by the public AI teacher search).
@@ -380,12 +430,23 @@ app.post('/api/ai/find-teacher', h(async (req, res) => {
   if (existing) return res.json({ status: 'exists', teacher: out(existing) });
 
   let result;
+  let searchResults;
   try {
+    searchResults = await exaSearchOfficial(`${name} ${department} faculty ${UNIV_NAME}`, 5);
+    if (!searchResults.length) {
+      return res.json({
+        status: 'not-found',
+        message: 'AI could not verify this teacher on the official website. You can send a manual request instead.',
+      });
+    }
     result = await geminiGenerate(
-      `Search the official website of ${UNIV_NAME} (${UNIV_DOMAIN}) for a teacher named "${name}" in the ${department} department. ` +
-      'Reply with ONLY a JSON object: {"found":true,"name":"...","designation":"...","email":"...","sourceUrl":"...","confidence":"high|medium|low"}. ' +
-      'If you cannot verify this teacher on the official website, reply {"found":false}.',
-      { search: true },
+      `Below are pages from the official website of ${UNIV_NAME} (${UNIV_DOMAIN}). ` +
+      `Find the teacher named "${name}" in the ${department} department using ONLY these pages.\n\n` +
+      formatSources(searchResults) +
+      '\n\nReply with ONLY a JSON object: {"found":true,"name":"...","designation":"...","email":"...","sourceUrl":"...","confidence":"high|medium|low"}. ' +
+      'sourceUrl must be copied exactly from one of the URLs above. ' +
+      'Use confidence "high" only when the exact name and designation appear in the page text. ' +
+      'If the teacher is not in these pages, reply {"found":false}.',
     );
   } catch (err) {
     return aiError(res, err);
@@ -398,7 +459,7 @@ app.post('/api/ai/find-teacher', h(async (req, res) => {
     const email = clean(parsed.email);
     const sourceUrl = clean(parsed.sourceUrl);
     const confidence = clean(parsed.confidence).toLowerCase();
-    const official = isOfficialUrl(sourceUrl) || result.sources.some(isOfficialUrl);
+    const official = isOfficialUrl(sourceUrl) && searchResults.some((r) => r.url === sourceUrl);
 
     if (confidence === 'high' && official) {
       const doc = { name: foundName, designation, department };
@@ -582,15 +643,25 @@ app.post('/api/admin/ai/refresh', auth, adminOnly, h(async (req, res) => {
   const deptDoc = await Department.findOne({ code: department }).lean();
   const deptName = deptDoc?.name || department;
 
-  const prompt = kind === 'teachers'
-    ? `Search ${UNIV_DOMAIN} for the current faculty/teacher list of the ${deptName} department at ${UNIV_NAME}. ` +
-      'Reply with ONLY a JSON array [{"name":"...","designation":"...","email":""}] including every teacher you can verify from the official website.'
-    : `Search ${UNIV_DOMAIN} for the course list / curriculum of the ${deptName} department at ${UNIV_NAME}. ` +
-      'Reply with ONLY a JSON array [{"code":"...","title":"..."}] including every course you can verify from the official website.';
-
   let result;
   try {
-    result = await geminiGenerate(prompt, { search: true });
+    const query = kind === 'teachers'
+      ? `${deptName} department faculty teachers list ${UNIV_NAME}`
+      : `${deptName} department curriculum course list ${UNIV_NAME}`;
+    const searchResults = await exaSearchOfficial(query, 8);
+    if (!searchResults.length) {
+      return res.status(502).json({ message: 'AI search found no official pages for this department. Nothing was changed.' });
+    }
+    const prompt = kind === 'teachers'
+      ? `Below are pages from ${UNIV_DOMAIN}, the official website of ${UNIV_NAME}. ` +
+        `Extract the current faculty/teacher list of the ${deptName} department using ONLY these pages.\n\n` +
+        formatSources(searchResults) +
+        '\n\nReply with ONLY a JSON array [{"name":"...","designation":"...","email":""}] including every teacher named in the pages. Do not invent anyone.'
+      : `Below are pages from ${UNIV_DOMAIN}, the official website of ${UNIV_NAME}. ` +
+        `Extract the course list / curriculum of the ${deptName} department using ONLY these pages.\n\n` +
+        formatSources(searchResults) +
+        '\n\nReply with ONLY a JSON array [{"code":"...","title":"..."}] including every course named in the pages. Do not invent any course.';
+    result = await geminiGenerate(prompt);
   } catch (err) {
     return aiError(res, err);
   }
@@ -667,8 +738,7 @@ app.post('/api/admin/ai/notification', auth, adminOnly, h(async (req, res) => {
     result = await geminiGenerate(
       'Write a short friendly announcement for students using the USTC cover page generator website, ' +
       `based on this note: "${note}". ` +
-      'Reply with ONLY a JSON object {"title":"...","message":"..."} — title max 8 words, message max 40 words, plain English.',
-      { search: false },
+      'Reply with ONLY a JSON object {"title":"...","message":"..."} — title max 8 words, message max 40 words, plain English.'
     );
   } catch (err) {
     return aiError(res, err);

@@ -85,9 +85,10 @@ ETE publishes no teacher list and English / Science publish no course list on th
 | `ADMIN_EMAIL` | Admin login email |
 | `ADMIN_PASSWORD` | Admin login password (strong) |
 | `GEMINI_API_KEY` | Google Gemini key for the AI features (optional — AI stays off without it) |
-| `GEMINI_MODEL` | Gemini model (default `gemini-2.0-flash`) |
+| `GEMINI_MODEL` | Gemini model (default `gemini-3.5-flash-lite`) |
+| `EXA_API_KEY` | Optional — Exa key (exa.ai) for AI official-site search |
 
-**Gemini key setup:** get a free key from Google AI Studio → Render → your backend service → Environment → add `GEMINI_API_KEY` → save (it redeploys). Locally, put it in `backend/.env`. Never put the key in code.
+**AI key setup:** get a free Gemini key from Google AI Studio and a free Exa key from exa.ai → Render → your backend service → Environment → add `GEMINI_API_KEY` and `EXA_API_KEY` → save (it redeploys). Locally, put them in `backend/.env`. Never put keys in code. (Exa searches only ustc.ac.bd; Gemini extracts the data — Gemini Search grounding is paid-tier only.)
 
 Admin login works only with these values. Never commit `.env`.
 
